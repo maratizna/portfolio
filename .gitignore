@@ -1,0 +1,10 @@
+# локальные исходники и рабочие файлы дизайн-системы
+_source/
+_screens/
+_media/
+.chrome-tmp/
+page-settings.json
+_fontcheck.py
+_portrait.py
+*.log
+.DS_Store

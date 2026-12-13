@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель управления — портфолио Марата Алиева</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1554A8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 13h14l4 4h22v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z' fill='%23F2B70A' stroke='%238A6400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0A1C2B;color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(90% 65% at 8% 0%, rgba(69,133,135,.62), transparent 60%),
+  radial-gradient(75% 55% at 100% 12%, rgba(21,84,168,.55), transparent 65%),
+  linear-gradient(155deg,#0A1C2B 0%,#123B47 52%,#1D3B36 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;background-image:radial-gradient(rgba(255,255,255,.16) .5px,transparent .5px);background-size:3px 3px;mix-blend-mode:overlay}
+a{color:var(--blue-700);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:var(--focus);outline-offset:2px}
+.taskbar :focus-visible{outline:var(--focus-light);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:8px;z-index:200;transform:translateY(-200%);background:var(--face);color:var(--ink);font-family:var(--font-chrome);font-size:12px;padding:8px 12px;border:1px solid var(--blue-900)}
+.skip:focus{transform:none}
+
+/* taskbar */
+.taskbar{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;display:flex;align-items:center;gap:8px;padding:0 8px;background:linear-gradient(180deg,#3A7BD5 0%,#1554A8 46%,#0A3C7D 100%);border-bottom:1px solid #062A5C;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 6px rgba(0,0,0,.28)}
+.start{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 7px;border:0;border-radius:2px;background:linear-gradient(180deg,#FBF7E7,#DAD5C1);box-shadow:var(--bevel-out);font-family:var(--font-chrome);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;flex:0 0 auto}
+.start:hover{text-decoration:none;background:linear-gradient(180deg,#FFFDF2,#E7E2CE)}
+.start svg{width:18px;height:18px}
+.brand{display:flex;flex-direction:column;justify-content:center;gap:1px;padding-left:12px;height:30px;border-left:1px solid rgba(255,255,255,.28);color:#fff;font-family:var(--font-chrome);line-height:1.1;min-width:0}
+.brand b{font-size:12px;font-weight:600;white-space:nowrap}
+.brand span{font-size:11px;color:#CFE0F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taskbar .tabs{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
+.tab{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:0;border-radius:2px;background:transparent;font-family:var(--font-chrome);font-size:12px;color:#EAF2FE;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tab:hover{background:#3A7BD5;color:#fff;text-decoration:none}
+.tab[aria-current="true"]{background:var(--face);color:var(--blue-900);box-shadow:var(--bevel-in-soft);font-weight:600}
+
+/* layout */
+.admin-main{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:76px 24px 56px}
+.marker{display:flex;align-items:center;gap:10px;margin:0 0 10px 2px;font-family:var(--font-chrome);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#FDFCF8;text-shadow:1px 1px 0 rgba(10,25,50,.65)}
+.marker span{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 4px;background:rgba(10,60,125,.55);border:1px solid rgba(255,255,255,.45);border-radius:2px;font-size:12px;letter-spacing:.06em;text-shadow:none}
+.marker::after{content:"";flex:1;height:1px;background:rgba(253,252,248,.38)}
+.win{background:var(--face);border:1px solid var(--blue-900);border-radius:2px;box-shadow:var(--shadow-window);overflow:hidden;position:relative}
+.win-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 5px 0 7px;background:linear-gradient(180deg,#4D91F2 0%,#1554A8 48%,#0F4790 100%);color:#fff;user-select:none}
+.win-bar h1{margin:0;font-family:var(--font-chrome);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-ico{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px}
+.win-btns{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}
+.wbtn{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:1px;background:linear-gradient(180deg,#FDFBF2,#D9D4C0);box-shadow:var(--bevel-out);font-family:var(--font-chrome);font-size:12px;line-height:1;color:var(--ink);text-decoration:none;cursor:pointer}
+.wbtn:hover{background:linear-gradient(180deg,#fff,#E9E4D0);text-decoration:none}
+.win-toolbar{display:flex;align-items:center;gap:10px;min-height:34px;padding:4px 10px;background:var(--face);border-bottom:1px solid var(--line-2);font-family:var(--font-chrome);font-size:12px;color:var(--muted);flex-wrap:wrap}
+.win-toolbar .path{color:var(--ink-2);background:var(--paper);border:1px solid var(--line-2);border-radius:1px;padding:2px 7px;box-shadow:var(--bevel-in-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%}
+.win-toolbar .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.win-body{background:var(--paper);padding:28px 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 15px;border:0;border-radius:2px;font-family:var(--font-chrome);font-size:12px;font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none}
+.btn-primary{background:linear-gradient(180deg,#2A6BC4,#0F4790);color:#fff;box-shadow:var(--bevel-out),0 1px 3px rgba(10,25,50,.35)}
+.btn-primary:hover{background:linear-gradient(180deg,#3A7BD5,#1554A8)}
+.btn-primary:active{box-shadow:var(--bevel-in);transform:translate(1px,1px)}
+.btn-secondary{background:linear-gradient(180deg,#FDFBF2,#DED9C6);color:var(--ink);box-shadow:var(--bevel-out-soft)}
+.btn-secondary:hover{background:linear-gradient(180deg,#fff,#E7E2CE)}
+.btn-secondary:active{box-shadow:var(--bevel-in-soft);transform:translate(1px,1px)}
+.btn-danger{background:linear-gradient(180deg,#F08A80,#D24A3F);color:#fff;box-shadow:var(--bevel-out-soft)}
+.btn-danger:hover{background:linear-gradient(180deg,#F79C92,#E04A3F)}
+.btn-sm{min-height:29px;padding:0 10px;font-size:11.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.6)}
+.btn:disabled:active{transform:none}
+
+/* auth */
+.auth-win{max-width:780px;margin:0 auto}
+.auth-win .win-body{padding:30px 34px 28px}
+.auth-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.auth-head .auth-mark{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:linear-gradient(180deg,#FFD45E,#F2B70A);border:1px solid #8A6400;border-radius:2px;box-shadow:var(--bevel-out-soft)}
+.auth-head h2{font-size:24px;line-height:1.15;letter-spacing:-.025em;margin-bottom:4px}
+.auth-head p{font-size:13.5px;color:var(--muted);max-width:58ch}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.auth-grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field > label,.field-label{font-family:var(--font-chrome);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.4;padding:8px 10px;box-shadow:var(--bevel-in-soft)}
+.field input,.field select{height:37px;padding-top:0;padding-bottom:0}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(21,84,168,.32);outline-offset:1px;border-color:var(--blue-700)}
+.field input[readonly]{background:var(--paper-2);color:var(--muted)}
+.field .hint{font-size:12px;color:var(--muted);line-height:1.45}
+.field-row{display:flex;align-items:center;gap:8px;min-height:37px}
+.check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--blue-700);box-shadow:none}
+.auth-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;align-items:center}
+.auth-note{margin-top:16px;padding:10px 12px;background:rgba(242,183,10,.10);border-left:3px solid var(--yellow);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.auth-note b{font-weight:600}
+details.token-help{margin-top:14px;border-top:1px solid var(--line-2);padding-top:10px}
+details.token-help summary{cursor:pointer;font-family:var(--font-chrome);font-size:12px;color:var(--blue-700);padding:3px 0}
+details.token-help ol{margin:8px 0 0 18px;padding:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+details.token-help li{margin-bottom:3px}
+.status{font-family:var(--font-chrome);font-size:11.5px;line-height:1.45;color:var(--muted);min-height:16px}
+.status[data-kind="error"]{color:var(--red-2)}
+.status[data-kind="ok"]{color:var(--green)}
+.status[data-kind="warn"]{color:#8A6400}
+
+/* app */
+.admin-grid{display:grid;grid-template-columns:296px minmax(0,1fr);align-items:stretch;min-height:640px}
+.side{background:var(--face);border-right:1px solid var(--line);padding:12px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.side-head{display:flex;align-items:center;gap:8px}
+.side-head h2{font-size:14px;letter-spacing:-.01em;font-weight:600;display:flex;align-items:center;gap:7px}
+.count-badge{display:inline-grid;place-items:center;min-width:22px;height:19px;padding:0 5px;background:var(--paper);border:1px solid var(--line-2);border-radius:2px;font-family:var(--font-chrome);font-size:11px;color:var(--muted)}
+.side-head .btn{margin-left:auto}
+.side-search{width:100%;height:32px;border:1px solid var(--line);border-radius:2px;background:#fff;padding:0 9px;font-size:12.5px;box-shadow:var(--bevel-in-soft)}
+.side-search:focus{outline:2px solid rgba(21,84,168,.3);outline-offset:1px;border-color:var(--blue-700)}
+.work-list{flex:1 1 auto;min-height:180px;max-height:calc(100vh - 330px);overflow:auto;border:1px solid var(--line-2);background:var(--paper);box-shadow:var(--bevel-in-soft)}
+.work-item{display:block;width:100%;padding:8px 9px;border:0;border-bottom:1px solid var(--line-3);background:transparent;text-align:left;cursor:pointer;color:var(--ink)}
+.work-item:last-child{border-bottom:0}
+.work-item:hover{background:var(--paper-2)}
+.work-item[aria-current="true"]{background:var(--blue-700);color:#fff}
+.work-item .wi-top{display:flex;align-items:center;gap:6px;margin-bottom:1px}
+.work-item .wi-cat{font-family:var(--font-chrome);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.work-item[aria-current="true"] .wi-cat{color:#CFE0F7}
+.work-item .wi-year{margin-left:auto;font-family:var(--font-chrome);font-size:9.5px;color:var(--muted)}
+.work-item[aria-current="true"] .wi-year{color:#CFE0F7}
+.work-item .wi-title{display:block;font-size:12.5px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-item .wi-id{display:block;margin-top:1px;font-family:var(--font-chrome);font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-item[aria-current="true"] .wi-id{color:#CFE0F7}
+.work-list-empty{padding:14px 10px;font-size:12px;color:var(--muted);line-height:1.45}
+.side-foot{border-top:1px solid var(--line-2);padding-top:9px;display:grid;gap:6px}
+.side-foot .btn{width:100%;justify-content:flex-start;min-height:29px;padding:0 8px;font-size:11.5px;box-shadow:none;background:transparent;text-align:left;color:var(--blue-700)}
+.side-foot .btn:hover{background:var(--paper);text-decoration:none}
+.side-foot .file-label{position:relative;overflow:hidden}
+.side-foot .file-label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+.editor{min-width:0;padding:20px 24px 28px;background:var(--paper)}
+.empty{padding:70px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.editor-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.editor-head .eyebrow{font-family:var(--font-chrome);font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.editor-head h2{font-size:22px;line-height:1.2;letter-spacing:-.022em;word-break:break-word}
+.editor-head .head-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.form-section{border-top:1px solid var(--line-2);padding:16px 0 4px}
+.form-section:first-of-type{border-top:0;padding-top:0}
+.form-section h3{font-family:var(--font-chrome);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--blue-700);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.form-section h3::after{content:"";flex:1;height:1px;background:var(--line-3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.form-grid .full{grid-column:1/-1}
+.form-grid .third{grid-column:span 1}
+.image-zone{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin-top:4px}
+.image-preview{position:relative;aspect-ratio:16/10;background:var(--face-2);border:1px solid var(--line);box-shadow:var(--bevel-in-soft);overflow:hidden;display:grid;place-items:center}
+.image-preview img{width:100%;height:100%;object-fit:cover}
+.image-preview .noimg{font-family:var(--font-chrome);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px;text-align:center}
+.image-controls{display:flex;flex-direction:column;gap:7px;min-width:0}
+.file-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.file-label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:0 11px;background:linear-gradient(180deg,#FDFBF2,#DED9C6);box-shadow:var(--bevel-out-soft);border-radius:2px;font-family:var(--font-chrome);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden}
+.file-label:hover{background:linear-gradient(180deg,#fff,#E7E2CE)}
+.file-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.file-name{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.image-note{font-size:12px;color:var(--muted);line-height:1.45}
+.editor-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:14px;margin-top:8px}
+.editor-foot .status{margin-left:auto;max-width:46%;text-align:right}
+.dirty-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow-3);margin-right:5px;vertical-align:1px}
+.saved-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px}
+.toast{position:fixed;right:16px;bottom:18px;z-index:150;max-width:min(420px,calc(100vw - 32px));padding:10px 12px;background:var(--face);border:1px solid var(--blue-900);border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12.5px;line-height:1.45;color:var(--ink);animation:toast-in .18s var(--ease)}
+.toast[data-kind="error"]{border-color:var(--red-2);background:#FFF2F0}
+.toast[data-kind="ok"]{border-color:var(--green)}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.spinner{display:inline-block;width:11px;height:11px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:900px){
+  .admin-main{padding:70px 14px 40px}
+  .admin-grid{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line)}
+  .work-list{max-height:240px;min-height:120px}
+  .editor{padding:18px 18px 24px}
+  .image-zone{grid-template-columns:150px minmax(0,1fr)}
+  .auth-grid,.form-grid{grid-template-columns:1fr}
+  .form-grid .third{grid-column:auto}
+  .auth-win .win-body{padding:22px 20px 20px}
+  .win-body{padding:20px 18px}
+  .editor-foot .status{margin-left:0;max-width:100%;text-align:left;order:3;flex-basis:100%}
+}
+@media (max-width:600px){
+  .brand span{display:none}
+  .tab{padding:0 9px}
+  .admin-main{padding:66px 8px 32px}
+  .win-toolbar .path{max-width:100%;flex-basis:100%}
+  .win-toolbar .right{margin-left:0;width:100%}
+  .win-toolbar .right .btn{flex:1 1 auto}
+  .auth-head h2{font-size:21px}
+  .auth-head .auth-mark{width:36px;height:36px;flex-basis:36px}
+  .image-zone{grid-template-columns:1fr}
+  .image-preview{max-width:320px}
+  .editor-head .head-actions{margin-left:0;width:100%}
+  .editor-head .head-actions .btn{flex:1 1 auto}
+  .field input,.field select,.field textarea{font-size:16px}
+  .side-search{font-size:16px}
+  .editor-foot .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#adminMain">К содержимому</a>
+
+<header class="taskbar">
+  <a class="start" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h9v12a1 1 0 0 1-1 1H3z" fill="#F2B70A" stroke="#8A6400"/></svg>
+    Портфолио
+  </a>
+  <div class="brand"><b>Марат Алиев</b><span>панель управления кейсами</span></div>
+  <nav class="tabs" aria-label="Навигация">
+    <a class="tab" href="index.html">Сайт</a>
+    <a class="tab" href="admin.html" aria-current="true">Админка</a>
+    <button class="tab" id="logoutBtn" type="button" hidden>Выйти</button>
+  </nav>
+</header>
+
+<main class="admin-main" id="adminMain">
+  <div class="marker"><span>ADMIN</span> портфолио — редактирование кейсов</div>
+
+  <section class="win auth-win" id="authView" aria-labelledby="authTitle">
+    <div class="win-bar">
+      <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V7a4 4 0 0 1 8 0v3M3 10h10v9H3z" fill="#F2B70A" stroke="#8A6400"/><circle cx="8" cy="14" r="1.4" fill="#14202E"/><path d="M8 15v2" stroke="#14202E"/></svg></span>
+      <h1 id="authTitle">Подключение к GitHub</h1>
+      <div class="win-btns"><a class="wbtn" href="index.html" aria-label="На сайт">↩</a></div>
+    </div>
+    <div class="win-body">
+      <div class="auth-head">
+        <div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 13h14l4 4v4H2v-8z" fill="#fff" stroke="#8A6400"/><path d="M4 13V9a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v2" fill="none" stroke="#8A6400"/></svg></div>
+        <div>
+          <h2>Панель управления</h2>
+          <p>Редактируйте тексты и изображения кейсов. Изменения сохраняются в <code>data.json</code> репозитория GitHub, откуда их забирает сайт.</p>
+        </div>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="auth-grid">
+          <div class="field full">
+            <label for="tokenInput">GitHub token <span class="sr-only">(хранится только в этом браузере)</span></label>
+            <input id="tokenInput" name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… или ghp_…" required>
+            <span class="hint">Fine-grained token с доступом <b>Contents: Read and write</b> к репозиторию портфолио. Токен не уходит никуда, кроме api.github.com, и хранится в localStorage этого браузера.</span>
+          </div>
+          <div class="field">
+            <label for="repoInput">Репозиторий</label>
+            <input id="repoInput" name="repo" type="text" autocomplete="off" spellcheck="false" value="maratizna/portfolio" placeholder="владелец/репозиторий" required>
+          </div>
+          <div class="field">
+            <label for="branchInput">Ветка</label>
+            <input id="branchInput" name="branch" type="text" autocomplete="off" spellcheck="false" value="main" required>
+          </div>
+        </div>
+        <div class="auth-actions">
+          <button class="btn btn-primary" id="connectBtn" type="submit">Подключиться</button>
+          <a class="btn btn-secondary" href="index.html">Открыть сайт</a>
+          <span class="status" id="authStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="auth-note"><b>Публичный репозиторий.</b> Не вставляйте сюда пароль от GitHub и не используйте токен с лишними правами. Если устройство чужое — после работы нажмите «Выйти», токен удалится из браузера.</div>
+      <details class="token-help">
+        <summary>Где взять токен и какие права нужны</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+          <li>Repository access: Only select repositories → <code>maratizna/portfolio</code>.</li>
+          <li>Permissions → Repository permissions → Contents: <b>Read and write</b>. Больше ничего не нужно.</li>
+          <li>Скопируйте токен и вставьте выше. Он виден только этому браузеру.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="win" id="appView" aria-labelledby="appTitle" hidden>
+    <div class="win-bar">
+      <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M3 5h7l2 2h9v12a1 1 0 0 1-1 1H3z" fill="#F2B70A" stroke="#8A6400"/></svg></span>
+      <h1 id="appTitle">Кейсы — редактор</h1>
+      <div class="win-btns"><a class="wbtn" href="index.html" aria-label="Открыть сайт">↗</a></div>
+    </div>
+    <div class="win-toolbar">
+      <span class="path" id="repoPath">maratizna/portfolio · main</span>
+      <span class="status" id="saveState" role="status" aria-live="polite"></span>
+      <div class="right">
+        <button class="btn btn-primary btn-sm" id="saveTop" type="button">Сохранить</button>
+        <a class="btn btn-secondary btn-sm" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <aside class="side" aria-label="Список кейсов">
+        <div class="side-head">
+          <h2>Кейсы <span class="count-badge" id="countBadge">0</span></h2>
+          <button class="btn btn-secondary btn-sm" id="addBtn" type="button">+ Новый</button>
+        </div>
+        <label class="sr-only" for="listSearch">Поиск по кейсам</label>
+        <input class="side-search" id="listSearch" type="search" placeholder="Поиск по названию или id" autocomplete="off">
+        <div class="work-list" id="workList" aria-label="Кейсы"></div>
+        <div class="side-foot">
+          <button class="btn" id="exportBtn" type="button">↓ Экспорт JSON</button>
+          <label class="btn file-label">↑ Импорт JSON<input id="importInput" type="file" accept=".json,application/json"></label>
+          <a class="btn" href="index.html" target="_blank" rel="noopener">↗ Открыть сайт</a>
+        </div>
+      </aside>
+
+      <div class="editor">
+        <div class="empty" id="emptyState">
+          <b>Выберите кейс</b>
+          Слева — список работ. Можно добавить новый кейс, изменить текст или загрузить изображение.
+        </div>
+
+        <form id="workForm" novalidate hidden>
+          <div class="editor-head">
+            <div>
+              <div class="eyebrow" id="editorEyebrow">кейс</div>
+              <h2 id="editorTitle">Без названия</h2>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-secondary btn-sm" id="dupBtn" type="button">Дублировать</button>
+              <button class="btn btn-danger btn-sm" id="deleteBtn" type="button">Удалить</button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Основное</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="f-title">Название</label>
+                <input id="f-title" name="title" type="text" required maxlength="140" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-id">id <span class="hint">(латиница, цифры, дефис)</span></label>
+                <input id="f-id" name="id" type="text" required pattern="[a-z0-9][a-z0-9-]*" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="f-year">Год</label>
+                <input id="f-year" name="year" type="text" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-cat">Категория</label>
+                <select id="f-cat" name="cat"></select>
+              </div>
+              <div class="field">
+                <label for="f-catLabel">Подпись категории</label>
+                <input id="f-catLabel" name="catLabel" type="text" maxlength="60" autocomplete="off" placeholder="дизайн + SMM">
+              </div>
+              <div class="field full">
+                <label for="f-short">Короткое описание <span class="hint">(для карточки)</span></label>
+                <textarea id="f-short" name="short" rows="2" maxlength="200"></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-role">Роль в проекте</label>
+                <input id="f-role" name="role" type="text" maxlength="160" autocomplete="off" placeholder="дизайн, оформление группы, контент">
+              </div>
+              <div class="field full">
+                <label class="check"><input id="f-featured" name="featured" type="checkbox"> Показывать как избранный кейс</label>
+                <span class="hint">Флаг сохраняется в data.json; сейчас на главной не используется, но пригодится для будущей сортировки.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Ссылки и медиа</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-link">Ссылка на проект</label>
+                <input id="f-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="https://…">
+              </div>
+              <div class="field">
+                <label for="f-linkLabel">Подпись ссылки</label>
+                <input id="f-linkLabel" name="linkLabel" type="text" maxlength="120" autocomplete="off" placeholder="vk.ru/…">
+              </div>
+              <div class="field full">
+                <label for="f-image">Путь к изображению</label>
+                <input id="f-image" name="image" type="text" autocomplete="off" spellcheck="false" placeholder="assets/cases/vesna26.jpg">
+              </div>
+              <div class="field full">
+                <label for="f-imageNote">Подпись изображения</label>
+                <input id="f-imageNote" name="imageNote" type="text" maxlength="120" autocomplete="off" placeholder="обложка проекта / кадр из видео / превью сайта">
+              </div>
+            </div>
+            <div class="image-zone">
+              <div class="image-preview" id="imagePreview" aria-live="polite">
+                <span class="noimg">нет изображения</span>
+              </div>
+              <div class="image-controls">
+                <div class="file-row">
+                  <label class="file-label">Выбрать файл<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+                  <button class="btn btn-secondary btn-sm" id="uploadBtn" type="button" disabled>Загрузить в GitHub</button>
+                  <button class="btn btn-secondary btn-sm" id="clearImageBtn" type="button">Убрать путь</button>
+                </div>
+                <div class="file-name" id="fileName">Файл не выбран</div>
+                <div class="image-note">JPG, PNG, WebP или GIF до 8 МБ. Файл загрузится в <code>assets/cases/</code> под новым именем; после загрузки нажмите «Сохранить».</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Кейс: задача → что сделал → результат</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="f-task">Задача</label>
+                <textarea id="f-task" name="task" rows="4"></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-solution">Что сделал</label>
+                <textarea id="f-solution" name="solution" rows="5"></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-result">Результат</label>
+                <textarea id="f-result" name="result" rows="4"></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-tools">Инструменты <span class="hint">(через запятую)</span></label>
+                <input id="f-tools" name="tools" type="text" autocomplete="off" placeholder="Photoshop, Illustrator, Figma">
+              </div>
+              <div class="field full">
+                <label for="f-facts">Факты и метрики <span class="hint">(через запятую)</span></label>
+                <input id="f-facts" name="facts" type="text" autocomplete="off" placeholder="VK, Telegram, афиши, контент">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-foot">
+            <button class="btn btn-primary" id="saveBtn" type="submit">Сохранить в GitHub</button>
+            <button class="btn btn-secondary" id="revertBtn" type="button">Отменить изменения</button>
+            <button class="btn btn-secondary btn-sm" id="moveUpBtn" type="button" title="Выше в списке">↑ Выше</button>
+            <button class="btn btn-secondary btn-sm" id="moveDownBtn" type="button" title="Ниже в списке">↓ Ниже</button>
+            <span class="status" id="formStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://api.github.com";
+  var LS_TOKEN = "portfolio_admin_token";
+  var LS_REPO = "portfolio_admin_repo";
+  var LS_BRANCH = "portfolio_admin_branch";
+  var MAX_IMAGE = 8 * 1024 * 1024;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var authView = $("authView"), appView = $("appView");
+  var authForm = $("authForm"), tokenInput = $("tokenInput"), repoInput = $("repoInput"), branchInput = $("branchInput");
+  var authStatus = $("authStatus"), connectBtn = $("connectBtn");
+  var logoutBtn = $("logoutBtn");
+  var repoPath = $("repoPath"), saveState = $("saveState"), formStatus = $("formStatus");
+  var countBadge = $("countBadge"), workList = $("workList"), listSearch = $("listSearch");
+  var workForm = $("workForm"), emptyState = $("emptyState");
+  var editorEyebrow = $("editorEyebrow"), editorTitle = $("editorTitle");
+  var fCat = $("f-cat");
+  var imagePreview = $("imagePreview"), imageFile = $("imageFile"), fileName = $("fileName"), uploadBtn = $("uploadBtn"), clearImageBtn = $("clearImageBtn");
+  var toastEl = $("toast");
+
+  var token = "";
+  var repo = "";
+  var branch = "main";
+  var data = null;
+  var sha = null;
+  var savedJson = null;
+  var current = -1;
+  var dirty = false;
+  var filling = false;
+  var busy = false;
+  var pendingFile = null;
+  var toastTimer = 0;
+  var objectUrl = "";
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function setStatus(el, text, kind){
+    el.textContent = text || "";
+    if (kind) el.setAttribute("data-kind", kind); else el.removeAttribute("data-kind");
+  }
+  function toast(text, kind){
+    clearTimeout(toastTimer);
+    toastEl.textContent = text;
+    if (kind) toastEl.setAttribute("data-kind", kind); else toastEl.removeAttribute("data-kind");
+    toastEl.hidden = false;
+    toastTimer = setTimeout(function(){ toastEl.hidden = true; }, kind === "error" ? 6500 : 4200);
+  }
+  function b64encodeUtf8(s){
+    var bytes = new TextEncoder().encode(s);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decodeUtf8(s){
+    var bin = atob(String(s || "").replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodePath(p){
+    return String(p).split("/").map(encodeURIComponent).join("/");
+  }
+  function slug(s){
+    return String(s || "").toLowerCase().trim()
+      .replace(/[^a-z0-9\u0400-\u04FF]+/g, "-")
+      .replace(/^[-_]+|[-_]+$/g, "")
+      .replace(/[\u0400-\u04FF]/g, function(ch){ return "x"; });
+  }
+  function parseRepo(v){
+    return String(v || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/,"");
+  }
+  function splitList(v){
+    return String(v || "").split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function normalizeData(obj){
+    if (!obj || typeof obj !== "object") throw new Error("JSON не похож на data.json");
+    if (!Array.isArray(obj.works)) throw new Error("В JSON нет массива works");
+    if (!obj.meta || typeof obj.meta !== "object") obj.meta = {};
+    if (!obj.categories || typeof obj.categories !== "object") {
+      obj.categories = {design:"Дизайн", video:"Видео", animation:"Анимация", sites:"Сайты"};
+    }
+    if (!obj.meta.owner) obj.meta.owner = "Марат Алиев";
+    if (!obj.meta.repo) obj.meta.repo = repo;
+    return obj;
+  }
+  async function gh(path, opts){
+    opts = opts || {};
+    var headers = {
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Authorization": "Bearer " + token
+    };
+    if (opts.body) headers["Content-Type"] = "application/json";
+    var res = await fetch(API + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body || undefined,
+      cache: "no-store"
+    });
+    var body = null;
+    try { body = await res.json(); } catch (e) { body = null; }
+    if (!res.ok) {
+      var msg = body && body.message ? body.message : ("HTTP " + res.status);
+      if (res.status === 401) msg = "GitHub не принял токен (401). Проверьте токен и его срок.";
+      if (res.status === 403) msg = "Нет прав или превышен лимит GitHub (403). Нужен Contents: Read and write.";
+      if (res.status === 404) msg = "Не найдено (404). Проверьте репозиторий, ветку и права токена.";
+      if (res.status === 409) msg = "Конфликт версий (409). data.json изменился — перезагрузите панель.";
+      var err = new Error(msg);
+      err.status = res.status;
+      err.body = body;
+      throw err;
+    }
+    return body;
+  }
+  function readContentFile(json){
+    if (!json || typeof json.content !== "string") throw new Error("GitHub вернул файл без content");
+    return b64decodeUtf8(json.content);
+  }
+  async function getFile(path){
+    return gh("/repos/" + repo + "/contents/" + encodePath(path) + "?ref=" + encodeURIComponent(branch));
+  }
+  async function putFile(path, content, message, existingSha){
+    var body = {message: message, content: content, branch: branch};
+    if (existingSha) body.sha = existingSha;
+    return gh("/repos/" + repo + "/contents/" + encodePath(path), {method:"PUT", body: JSON.stringify(body)});
+  }
+  function fillCategories(){
+    var cats = data && data.categories ? data.categories : {design:"Дизайн", video:"Видео", animation:"Анимация", sites:"Сайты"};
+    fCat.innerHTML = Object.keys(cats).map(function(k){
+      return '<option value="' + esc(k) + '">' + esc(cats[k]) + ' — ' + esc(k) + '</option>';
+    }).join("");
+  }
+  function fillForm(w){
+    filling = true;
+    $("f-title").value = w.title || "";
+    $("f-id").value = w.id || "";
+    $("f-year").value = w.year || "";
+    fCat.value = w.cat || "design";
+    $("f-catLabel").value = w.catLabel || "";
+    $("f-short").value = w.short || "";
+    $("f-role").value = w.role || "";
+    $("f-featured").checked = !!w.featured;
+    $("f-link").value = w.link || "";
+    $("f-linkLabel").value = w.linkLabel || "";
+    $("f-image").value = w.image || "";
+    $("f-imageNote").value = w.imageNote || "";
+    $("f-task").value = w.task || "";
+    $("f-solution").value = w.solution || "";
+    $("f-result").value = w.result || "";
+    $("f-tools").value = (w.tools || []).join(", ");
+    $("f-facts").value = (w.facts || []).join(", ");
+    editorTitle.textContent = w.title || "Без названия";
+    editorEyebrow.textContent = (w.catLabel || w.cat || "кейс") + " · " + (w.year || "—");
+    renderImage(w.image, w.imageNote);
+    filling = false;
+  }
+  function readForm(){
+    if (current < 0 || !data || !data.works[current]) return;
+    var w = data.works[current];
+    w.title = $("f-title").value.trim();
+    w.id = $("f-id").value.trim();
+    w.year = $("f-year").value.trim();
+    w.cat = fCat.value;
+    w.catLabel = $("f-catLabel").value.trim() || (data.categories && data.categories[w.cat]) || w.cat;
+    w.short = $("f-short").value.trim();
+    w.role = $("f-role").value.trim();
+    w.featured = $("f-featured").checked;
+    w.link = $("f-link").value.trim();
+    w.linkLabel = $("f-linkLabel").value.trim();
+    w.image = $("f-image").value.trim();
+    w.imageNote = $("f-imageNote").value.trim();
+    w.task = $("f-task").value.trim();
+    w.solution = $("f-solution").value.trim();
+    w.result = $("f-result").value.trim();
+    w.tools = splitList($("f-tools").value);
+    w.facts = splitList($("f-facts").value);
+    editorTitle.textContent = w.title || "Без названия";
+    editorEyebrow.textContent = (w.catLabel || w.cat || "кейс") + " · " + (w.year || "—");
+    markDirty();
+  }
+  function markDirty(){
+    if (filling) return;
+    dirty = true;
+    updateSaveState();
+    renderList();
+  }
+  function updateSaveState(){
+    if (dirty) {
+      saveState.innerHTML = '<span class="dirty-dot"></span>есть несохранённые изменения';
+      setStatus(formStatus, "Изменения ещё не в GitHub. Нажмите «Сохранить».", "warn");
+    } else {
+      saveState.innerHTML = '<span class="saved-dot"></span>сохранено';
+      setStatus(formStatus, "Всё сохранено в GitHub.", "ok");
+    }
+  }
+  function renderImage(src, note){
+    if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = ""; }
+    imagePreview.innerHTML = "";
+    if (src) {
+      var img = document.createElement("img");
+      img.alt = note || "Изображение кейса";
+      img.src = src;
+      img.onerror = function(){
+        imagePreview.innerHTML = '<span class="noimg">файл не найден<br>' + esc(src) + '</span>';
+      };
+      imagePreview.appendChild(img);
+    } else {
+      imagePreview.innerHTML = '<span class="noimg">нет изображения</span>';
+    }
+  }
+  function renderList(){
+    if (!data) return;
+    var q = String(listSearch.value || "").trim().toLowerCase();
+    var items = data.works.map(function(w, i){ return {w:w, i:i}; }).filter(function(x){
+      if (!q) return true;
+      return ((x.w.title || "") + " " + (x.w.id || "") + " " + (x.w.catLabel || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    countBadge.textContent = String(data.works.length);
+    if (!items.length) {
+      workList.innerHTML = '<div class="work-list-empty">' + (data.works.length ? "Ничего не найдено." : "Пока нет кейсов. Нажмите «+ Новый».") + '</div>';
+      return;
+    }
+    workList.innerHTML = items.map(function(x){
+      var w = x.w;
+      var active = x.i === current;
+      return '<button type="button" class="work-item" data-index="' + x.i + '"' + (active ? ' aria-current="true"' : '') + '>' +
+        '<span class="wi-top"><span class="wi-cat">' + esc(w.catLabel || w.cat || "—") + '</span><span class="wi-year">' + esc(w.year || "") + '</span></span>' +
+        '<span class="wi-title">' + esc(w.title || "Без названия") + '</span>' +
+        '<span class="wi-id">' + esc(w.id || "—") + '</span>' +
+      '</button>';
+    }).join("");
+  }
+  function selectWork(i){
+    if (!data || !data.works[i]) return;
+    current = i;
+    emptyState.hidden = true;
+    workForm.hidden = false;
+    fillForm(data.works[i]);
+    renderList();
+    workForm.scrollIntoView({block:"start", behavior:"smooth"});
+  }
+  function newWork(){
+    if (!data) return;
+    var n = data.works.length + 1;
+    var id = "case-" + Date.now().toString(36);
+    var w = {
+      id: id,
+      cat: "design",
+      catLabel: (data.categories && data.categories.design) || "Дизайн",
+      year: String(new Date().getFullYear()),
+      title: "Новый кейс " + n,
+      short: "",
+      role: "",
+      task: "",
+      solution: "",
+      result: "",
+      tools: [],
+      facts: [],
+      link: "",
+      linkLabel: "",
+      image: "",
+      imageNote: "",
+      featured: false
+    };
+    data.works.push(w);
+    dirty = true;
+    current = data.works.length - 1;
+    emptyState.hidden = true;
+    workForm.hidden = false;
+    fillForm(w);
+    renderList();
+    updateSaveState();
+    $("f-title").focus();
+    $("f-title").select();
+    toast("Новый кейс добавлен. Заполните поля и сохраните.", "ok");
+  }
+  function validate(){
+    if (!data || !data.works.length) return "Добавьте хотя бы один кейс.";
+    var ids = Object.create(null);
+    for (var i = 0; i < data.works.length; i++) {
+      var w = data.works[i];
+      var where = "Кейс " + (i + 1) + " (" + (w.title || "без названия") + "): ";
+      if (!w.title) return where + "нужно название.";
+      if (!w.id || !/^[a-z0-9][a-z0-9-]*$/.test(w.id)) return where + "id должен состоять из латиницы, цифр и дефиса.";
+      if (ids[w.id]) return where + "id «" + w.id + "» уже занят.";
+      ids[w.id] = true;
+      if (!/^[0-9]{4}$/.test(String(w.year || ""))) return where + "год должен быть четырьмя цифрами.";
+      if (!w.cat || !data.categories[w.cat]) return where + "выберите категорию.";
+      if (w.link && !/^https?:\/\//i.test(w.link)) return where + "ссылка должна начинаться с http:// или https://.";
+      if (w.image && /^\.\.?\//.test(w.image)) return where + "путь к изображению не должен начинаться с ../";
+    }
+    return "";
+  }
+  async function save(){
+    if (busy || !data) return;
+    if (current >= 0) readForm();
+    var err = validate();
+    if (err) {
+      setStatus(formStatus, err, "error");
+      toast(err, "error");
+      return;
+    }
+    busy = true;
+    var btns = [ $("saveBtn"), $("saveTop") ];
+    btns.forEach(function(b){ b.disabled = true; });
+    setStatus(formStatus, "Сохраняю в GitHub…", "warn");
+    setStatus(saveState, "сохранение…");
+    try {
+      data.meta = data.meta || {};
+      data.meta.updated = new Date().toISOString().slice(0, 10);
+      data.meta.repo = repo;
+      var text = JSON.stringify(data, null, 2) + "\n";
+      var msg = "admin: update portfolio cases (" + new Date().toISOString().slice(0, 16).replace("T", " ") + ")";
+      var res = await putFile("data.json", b64encodeUtf8(text), msg, sha);
+      sha = res && res.content ? res.content.sha : sha;
+      savedJson = JSON.stringify(data);
+      dirty = false;
+      updateSaveState();
+      renderList();
+      toast("Сохранено в GitHub. Сайт обновится после сборки Pages.", "ok");
+    } catch (e) {
+      setStatus(formStatus, "Не сохранилось: " + e.message, "error");
+      setStatus(saveState, "ошибка сохранения", "error");
+      toast("Не сохранилось: " + e.message, "error");
+    } finally {
+      busy = false;
+      btns.forEach(function(b){ b.disabled = false; });
+    }
+  }
+  function revert(){
+    if (!dirty) { toast("Изменений нет.", "ok"); return; }
+    if (!confirm("Отменить все несохранённые изменения?")) return;
+    if (!savedJson) return;
+    var keepId = data && data.works[current] ? data.works[current].id : "";
+    data = JSON.parse(savedJson);
+    fillCategories();
+    current = Math.max(0, data.works.findIndex(function(w){ return w.id === keepId; }));
+    if (!data.works.length) {
+      current = -1;
+      workForm.hidden = true;
+      emptyState.hidden = false;
+    } else {
+      selectWork(current);
+    }
+    dirty = false;
+    updateSaveState();
+    renderList();
+    toast("Изменения отменены.", "ok");
+  }
+  function removeWork(){
+    if (current < 0 || !data) return;
+    var w = data.works[current];
+    if (!confirm("Удалить кейс «" + (w.title || w.id) + "»? Это изменится только после сохранения.")) return;
+    data.works.splice(current, 1);
+    dirty = true;
+    if (!data.works.length) {
+      current = -1;
+      workForm.hidden = true;
+      emptyState.hidden = false;
+    } else {
+      current = Math.min(current, data.works.length - 1);
+      fillForm(data.works[current]);
+    }
+    renderList();
+    updateSaveState();
+    toast("Кейс удалён из черновика. Нажмите «Сохранить».", "warn");
+  }
+  function duplicateWork(){
+    if (current < 0 || !data) return;
+    var copy = JSON.parse(JSON.stringify(data.works[current]));
+    copy.id = copy.id + "-copy";
+    copy.title = (copy.title || "Кейс") + " (копия)";
+    var n = 1;
+    while (data.works.some(function(w){ return w.id === copy.id; })) { n++; copy.id = copy.id.replace(/-copy(?:-\d+)?$/, "") + "-copy-" + n; }
+    data.works.splice(current + 1, 0, copy);
+    dirty = true;
+    current = current + 1;
+    fillForm(copy);
+    renderList();
+    updateSaveState();
+    toast("Кейс продублирован. Не забудьте сохранить.", "ok");
+  }
+  function move(delta){
+    if (current < 0 || !data) return;
+    var j = current + delta;
+    if (j < 0 || j >= data.works.length) return;
+    var tmp = data.works[current];
+    data.works[current] = data.works[j];
+    data.works[j] = tmp;
+    current = j;
+    dirty = true;
+    renderList();
+    updateSaveState();
+  }
+  function updateUploadState(){
+    uploadBtn.disabled = !pendingFile || busy;
+    if (pendingFile) {
+      fileName.textContent = pendingFile.name + " · " + (pendingFile.size / 1024).toFixed(0) + " КБ";
+    } else {
+      fileName.textContent = "Файл не выбран";
+    }
+  }
+  async function uploadImage(){
+    if (!pendingFile || busy || current < 0) return;
+    if (pendingFile.size > MAX_IMAGE) { toast("Файл больше 8 МБ. Сожмите изображение.", "error"); return; }
+    var ext = "jpg";
+    if (pendingFile.type === "image/png") ext = "png";
+    else if (pendingFile.type === "image/webp") ext = "webp";
+    else if (pendingFile.type === "image/gif") ext = "gif";
+    else if (pendingFile.type === "image/jpeg") ext = "jpg";
+    else {
+      var nm = pendingFile.name.split(".").pop().toLowerCase();
+      if (["jpg","jpeg","png","webp","gif"].indexOf(nm) === -1) { toast("Только JPG, PNG, WebP или GIF.", "error"); return; }
+      ext = nm === "jpeg" ? "jpg" : nm;
+    }
+    busy = true;
+    uploadBtn.disabled = true;
+    setStatus(formStatus, "Загружаю изображение…", "warn");
+    try {
+      var b64 = await new Promise(function(resolve, reject){
+        var fr = new FileReader();
+        fr.onload = function(){ resolve(String(fr.result).split(",")[1]); };
+        fr.onerror = function(){ reject(new Error("Не удалось прочитать файл")); };
+        fr.readAsDataURL(pendingFile);
+      });
+      var base = slug($("f-id").value || "case") || "case";
+      var path = "assets/cases/" + base + "-" + Date.now() + "." + ext;
+      var res = await putFile(path, b64, "admin: upload image " + path);
+      $("f-image").value = path;
+      readForm();
+      renderImage(path, $("f-imageNote").value);
+      pendingFile = null;
+      imageFile.value = "";
+      updateUploadState();
+      toast("Изображение загружено: " + path + ". Нажмите «Сохранить».", "ok");
+      setStatus(formStatus, "Изображение в GitHub. Осталось сохранить data.json.", "warn");
+    } catch (e) {
+      setStatus(formStatus, "Изображение не загрузилось: " + e.message, "error");
+      toast("Изображение не загрузилось: " + e.message, "error");
+    } finally {
+      busy = false;
+      updateUploadState();
+    }
+  }
+  async function login(){
+    var t = tokenInput.value.trim();
+    var r = parseRepo(repoInput.value);
+    var b = branchInput.value.trim() || "main";
+    if (!t) { setStatus(authStatus, "Вставьте токен GitHub.", "error"); tokenInput.focus(); return; }
+    if (!/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(r)) { setStatus(authStatus, "Репозиторий должен быть в формате владелец/репозиторий.", "error"); repoInput.focus(); return; }
+    connectBtn.disabled = true;
+    setStatus(authStatus, "Проверяю токен и репозиторий…", "warn");
+    token = t; repo = r; branch = b;
+    try {
+      var repoInfo = await gh("/repos/" + repo);
+      if (repoInfo && repoInfo.permissions && repoInfo.permissions.push === false) {
+        toast("Токен, похоже, только на чтение. Сохранение может не сработать.", "warn");
+      }
+      var file = null;
+      try {
+        file = await getFile("data.json");
+      } catch (e) {
+        if (e.status !== 404) throw e;
+      }
+      if (file) {
+        data = normalizeData(JSON.parse(readContentFile(file)));
+        sha = file.sha;
+      } else {
+        data = normalizeData({
+          meta: {owner:"Марат Алиев", updated:new Date().toISOString().slice(0,10), repo:repo, note:"Кейсы можно редактировать в admin.html."},
+          categories: {design:"Дизайн", video:"Видео", animation:"Анимация", sites:"Сайты"},
+          works: []
+        });
+        sha = null;
+      }
+      savedJson = JSON.stringify(data);
+      localStorage.setItem(LS_TOKEN, token);
+      localStorage.setItem(LS_REPO, repo);
+      localStorage.setItem(LS_BRANCH, branch);
+      repoPath.textContent = repo + " · " + branch;
+      fillCategories();
+      current = data.works.length ? 0 : -1;
+      authView.hidden = true;
+      appView.hidden = false;
+      logoutBtn.hidden = false;
+      if (current >= 0) {
+        emptyState.hidden = true;
+        workForm.hidden = false;
+        fillForm(data.works[current]);
+      } else {
+        emptyState.hidden = false;
+        workForm.hidden = true;
+      }
+      dirty = false;
+      updateSaveState();
+      renderList();
+      setStatus(authStatus, "", "");
+      toast(file ? "Подключено. Загружено кейсов: " + data.works.length : "Репозиторий пуст: data.json создастся при первом сохранении.", "ok");
+    } catch (e) {
+      token = ""; repo = ""; sha = null; data = null;
+      setStatus(authStatus, e.message, "error");
+    } finally {
+      connectBtn.disabled = false;
+    }
+  }
+  function logout(){
+    if (dirty && !confirm("Есть несохранённые изменения. Выйти без сохранения?")) return;
+    localStorage.removeItem(LS_TOKEN);
+    token = ""; data = null; sha = null; savedJson = null; dirty = false; current = -1;
+    authView.hidden = false;
+    appView.hidden = true;
+    logoutBtn.hidden = true;
+    tokenInput.value = "";
+    authStatus.textContent = "";
+    authStatus.removeAttribute("data-kind");
+    tokenInput.focus();
+  }
+  function exportJson(){
+    if (!data) return;
+    if (current >= 0) readForm();
+    var blob = new Blob([JSON.stringify(data, null, 2) + "\n"], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "portfolio-data-" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("JSON выгружен.", "ok");
+  }
+  function importJson(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try {
+        var obj = normalizeData(JSON.parse(String(fr.result)));
+        if (!confirm("Импортировать " + obj.works.length + " кейсов? Текущие изменения в панели будут заменены; в GitHub попадёт только после «Сохранить».")) return;
+        data = obj;
+        current = data.works.length ? 0 : -1;
+        dirty = true;
+        fillCategories();
+        if (current >= 0) {
+          emptyState.hidden = true;
+          workForm.hidden = false;
+          fillForm(data.works[current]);
+        } else {
+          emptyState.hidden = false;
+          workForm.hidden = true;
+        }
+        renderList();
+        updateSaveState();
+        toast("Импортировано. Проверьте поля и сохраните.", "warn");
+      } catch (e) {
+        toast("Не удалось прочитать JSON: " + e.message, "error");
+      }
+    };
+    fr.readAsText(file);
+  }
+  function bindForm(){
+    workForm.addEventListener("input", function(e){
+      if (e.target && e.target.id === "f-image") renderImage($("f-image").value.trim(), $("f-imageNote").value.trim());
+      if (e.target && e.target.id === "f-imageNote") {
+        var img = imagePreview.querySelector("img");
+        if (img) img.alt = $("f-imageNote").value.trim() || "Изображение кейса";
+      }
+      readForm();
+    });
+    workForm.addEventListener("change", function(e){
+      if (e.target && e.target.id === "f-cat") {
+        var w = data.works[current];
+        if (!w) return;
+        var label = data.categories[fCat.value] || fCat.value;
+        if (!$("f-catLabel").value.trim()) $("f-catLabel").value = label;
+      }
+      readForm();
+    });
+    workForm.addEventListener("submit", function(e){ e.preventDefault(); save(); });
+    $("saveTop").addEventListener("click", save);
+    $("revertBtn").addEventListener("click", revert);
+    $("deleteBtn").addEventListener("click", removeWork);
+    $("dupBtn").addEventListener("click", duplicateWork);
+    $("moveUpBtn").addEventListener("click", function(){ move(-1); });
+    $("moveDownBtn").addEventListener("click", function(){ move(1); });
+    $("addBtn").addEventListener("click", newWork);
+    $("exportBtn").addEventListener("click", exportJson);
+    $("importInput").addEventListener("change", function(e){ importJson(e.target.files && e.target.files[0]); e.target.value = ""; });
+    listSearch.addEventListener("input", renderList);
+    workList.addEventListener("click", function(e){
+      var btn = e.target.closest("[data-index]");
+      if (!btn) return;
+      selectWork(Number(btn.getAttribute("data-index")));
+    });
+    imageFile.addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0];
+      pendingFile = f || null;
+      if (f) {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(f);
+        imagePreview.innerHTML = "";
+        var img = document.createElement("img");
+        img.alt = "Предпросмотр загружаемого файла";
+        img.src = objectUrl;
+        imagePreview.appendChild(img);
+      } else {
+        renderImage($("f-image").value.trim(), $("f-imageNote").value.trim());
+      }
+      updateUploadState();
+    });
+    uploadBtn.addEventListener("click", uploadImage);
+    clearImageBtn.addEventListener("click", function(){
+      $("f-image").value = "";
+      readForm();
+      renderImage("", "");
+      toast("Путь к изображению очищен. Файл в репозитории останется.", "warn");
+    });
+    authForm.addEventListener("submit", function(e){ e.preventDefault(); login(); });
+    logoutBtn.addEventListener("click", logout);
+    document.addEventListener("keydown", function(e){
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        if (!appView.hidden) save();
+      }
+    });
+    window.addEventListener("beforeunload", function(e){
+      if (!dirty) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+  }
+  function init(){
+    var savedToken = localStorage.getItem(LS_TOKEN) || "";
+    var savedRepo = localStorage.getItem(LS_REPO) || "";
+    var savedBranch = localStorage.getItem(LS_BRANCH) || "";
+    if (savedRepo) repoInput.value = savedRepo;
+    if (savedBranch) branchInput.value = savedBranch;
+    if (savedToken) {
+      tokenInput.value = savedToken;
+      login();
+    }
+    bindForm();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

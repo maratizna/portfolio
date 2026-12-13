@@ -1,0 +1,104 @@
+/* Дизайн-переменные: история деятельности Марата Алиева.
+   Палитра и правила — из xp-portfolio-system.md (chrome <= 15% экрана, свет сверху-слева). */
+/* dsh-fonts: jetbrains-mono inter | 设计台字体库（SIL OFL 1.1，免费可商用），文件在 dsh-fonts/。这段由设计台管，别手改 */
+@font-face { font-family: "JetBrains Mono"; src: url("dsh-fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("dsh-fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* /dsh-fonts */
+:root {
+  /* Chrome: синий градиент XP */
+  --blue-900: #0A3C7D;
+  --blue-800: #0F4790;
+  --blue-700: #1554A8;
+  --blue-600: #2A6BC4;
+  --blue-500: #3A7BD5;
+  --blue-300: #8FBBF7;
+  --blue-100: #DCEAFE;
+
+  /* Field: приглушённые зелёные */
+  --field-1: #1D3B36;
+  --field-2: #2E5F5C;
+  --field-3: #458587;
+  --field-4: #7FB0A8;
+  --field-5: #C9DED3;
+
+  /* Surface */
+  --face: #ECE9D8;
+  --face-2: #E2DECB;
+  --paper: #FDFCF8;
+  --paper-2: #F5F2E6;
+  --ink: #14202E;
+  --ink-2: #2B3948;
+  --muted: #4F5A66;
+  --line: #B8B2A0;
+  --line-2: #D3CDBA;
+  --line-3: #E4DFCF;
+
+  /* Accent: только папка и закрытие */
+  --yellow: #F2B70A;
+  --yellow-2: #FFD45E;
+  --yellow-3: #C08A00;
+  --red: #E04A3F;
+  --red-2: #B5302A;
+  --green: #3E7D4F;
+
+  /* Геометрия и свет */
+  --r: 2px;
+  --bevel-out: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #5A5A5A;
+  --bevel-out-soft: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #B9B3A0;
+  --bevel-in: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #5A5A5A;
+  --bevel-in-soft: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #B9B3A0;
+  --shadow-window: 0 2px 6px rgba(10, 25, 50, .30), 0 18px 40px rgba(10, 25, 50, .20);
+  --shadow-card: 0 1px 2px rgba(10, 25, 50, .12);
+  --focus: 1px dotted #14202E;
+  --focus-light: 1px dotted #FFFFFF;
+
+  /* Шрифты */
+  --font-chrome: "JetBrains Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* Кегль */
+  --t-10: 10px;
+  --t-11: 11px;
+  --t-12: 12px;
+  --t-13: 13px;
+  --t-14: 14px;
+  --t-16: 16px;
+  --t-18: 18px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --t-28: 28px;
+  --t-32: 32px;
+  --t-40: 40px;
+  --t-48: 48px;
+  --t-56: 56px;
+  --t-72: 72px;
+
+  /* Ритм 4 / 8 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Тайминги */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 300ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+
+  /* Контент */
+  --page: 1120px;
+  --win: 100%;
+  --pad: 40px;
+}
+@media (max-width: 720px) {
+  :root { --pad: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-sheet: 0ms; }
+}
