@@ -540,7 +540,6 @@
     if (!caseModal || !work) return;
     caseFocusReturn = trigger || doc.activeElement;
     renderRelated(work);
-    caseModal.querySelector('.case-body').scrollTop = 0;
     setCaseText('caseTitle', work.title);
     setCaseText('casePath', 'C:\\Марат\\Кейсы\\' + work.id + '.case');
     setCaseText('caseYear', work.year);
@@ -578,18 +577,20 @@
         link.hidden = true;
       }
     }
-    if (caseCopy) caseCopy.scrollTop = 0;
     caseModal.hidden = false;
     doc.body.classList.add('modal-open');
+    // У скрытого окна нет области прокрутки. Сбрасываем позицию после открытия.
+    caseModal.querySelector('.case-body').scrollTop = 0;
+    if (caseCopy) caseCopy.scrollTop = 0;
     var focusTarget = caseModal.querySelector('.wbtn.close') || caseWin;
-    if (focusTarget) focusTarget.focus();
+    if (focusTarget) focusTarget.focus({preventScroll:true});
   }
 
   function closeCase() {
     if (!caseModal || caseModal.hidden) return;
     caseModal.hidden = true;
     doc.body.classList.remove('modal-open');
-    if (caseFocusReturn && typeof caseFocusReturn.focus === 'function') caseFocusReturn.focus();
+    if (caseFocusReturn && typeof caseFocusReturn.focus === 'function') caseFocusReturn.focus({preventScroll:true});
   }
 
   if (caseModal) {

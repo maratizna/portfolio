@@ -1,6 +1,10 @@
 /* MaratOS — рабочий стол и лента */
 :root{--xp:linear-gradient(#51a2ff 0%,#2074ed 12%,#0954da 48%,#0b56df 80%,#2168e0 95%,#0744b4);--paper:#fff;--font-chrome:Tahoma,"Segoe UI",sans-serif}
 .desk{--blur:4px;inset:calc(-3 * var(--blur));background:#135bb2 url("assets/meadow.png") center / cover no-repeat;filter:blur(var(--blur))}
+/* Обои занимают максимальную высоту экрана даже при видимой панели браузера. */
+@media (pointer:coarse),(max-width:820px){
+  .desk{bottom:auto;height:calc(100vh + 6 * var(--blur));height:calc(100lvh + 6 * var(--blur));pointer-events:none}
+}
 /* Скроллбар рабочего стола и окон. Системную прокрутку оставляем в режиме высокой контрастности. */
 @media(forced-colors:none){
   html,.win-body,.case-copy,.case-body,.start-menu{scrollbar-color:#155ccd #c5defc}

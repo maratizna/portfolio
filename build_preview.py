@@ -26,7 +26,7 @@ js = source('portfolio.js')
 js = js[:js.index('  /* ---------- вход владельца')]+'})();'
 payload = json.dumps(data,ensure_ascii=False).replace('<', r'\u003c')
 js = js.replace("fetch('data.json', { cache: 'no-store' })", 'Promise.resolve(new Response(JSON.stringify('+payload+')))')
-html = html.replace('<script src="portfolio.js"></script>', '<script>'+js+'</script>')
+html = re.sub(r'<script src="portfolio\.js(?:\?[^"]*)?"></script>', lambda _: '<script>'+js+'</script>', html)
 out = base.parent/'MaratOS.html'
 out.write_text(html, encoding='utf8')
 print('MaratOS.html', out.stat().st_size, 'bytes')
