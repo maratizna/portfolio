@@ -305,11 +305,6 @@
       renderWorks();
     }
   }));
-  const clock = doc.getElementById('clock');
-  const timeFormat = new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Samara'});
-  function localTime() { clock.textContent = timeFormat.format(new Date()); }
-  localTime();
-  setInterval(localTime, 10000);
 
   function jumpTo(y) {
     if (typeof y !== 'number' || isNaN(y)) return;

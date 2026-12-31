@@ -13,7 +13,6 @@
 .tab[aria-current="true"],.tab:hover,.contact-tab:hover{color:white;font-weight:500;background:#0a47ac;box-shadow:inset 1px 1px 3px #06327c}
 .contact-tab{margin:0 0 0 auto;text-decoration:none;display:flex;gap:8px;align-items:center;height:100%;border-radius:0;font-weight:600}
 .contact-tab svg{width:24px;height:24px}
-.tray{display:grid;place-items:center;background:linear-gradient(#5bd3ff,#0a9ce7 14%,#008adb 83%,#087ac3);color:white;height:100%;padding:0 20px;font:15px Tahoma,sans-serif;box-shadow:inset 1px 0 3px #00579b;text-shadow:0 1px 2px #0253a1}
 .start-menu{top:50px;left:2px;max-width:98vw;border-radius:0 0 8px 8px}
 main{max-width:1320px;padding:clamp(88px,8.6vw,126px) 5% 58px;box-sizing:content-box;width:90%}
 .profile,.signature,.shortcuts,.feature-head,.carousel-nav,.explorer-tools{display:flex;align-items:center}
@@ -98,7 +97,7 @@ main{max-width:1320px;padding:clamp(88px,8.6vw,126px) 5% 58px;box-sizing:content
 }
 @media(max-width:720px){
   #featured{--columns:2}.feature-head h2{font-size:21px}.feature-head svg{width:32px;height:32px}
-  #position,.tray{display:none}
+  #position{display:none}
   .os-logo{font-size:21px;margin:0 12px}.contact-tab{font-size:14px;padding:0 10px;gap:5px;min-width:auto}
   .start{font-size:16px;padding:0 14px 0 9px}.start svg{width:19px;height:19px}
   .signature h1{font-size:clamp(30px,9vw,44px)}.signature p{font-size:18px}
