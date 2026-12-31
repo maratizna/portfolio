@@ -1,6 +1,19 @@
 /* MaratOS — рабочий стол и лента */
 :root{--xp:linear-gradient(#51a2ff 0%,#2074ed 12%,#0954da 48%,#0b56df 80%,#2168e0 95%,#0744b4);--paper:#fff;--font-chrome:Tahoma,"Segoe UI",sans-serif}
-.desk{background:#135bb2 url("assets/meadow.png") center / cover no-repeat}
+.desk{--blur:4px;inset:calc(-3 * var(--blur));background:#135bb2 url("assets/meadow.png") center / cover no-repeat;filter:blur(var(--blur))}
+/* Скроллбар рабочего стола и окон. Системную прокрутку оставляем в режиме высокой контрастности. */
+@media(forced-colors:none){
+  html,.win-body,.case-copy,.case-body,.start-menu{scrollbar-color:#369d38 #c5defc}
+  @supports selector(::-webkit-scrollbar){
+    html,.win-body,.case-copy,.case-body,.start-menu{scrollbar-color:auto}
+    ::-webkit-scrollbar{width:16px;height:16px}
+    ::-webkit-scrollbar-track{background:#cee4ff;box-shadow:inset 0 0 4px #2866b4;border-inline:1px solid #3973bc}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#78cb64,#38a438 47%,#22832c);border:1px solid #185e29;border-radius:5px;box-shadow:inset 1px 1px 0 #bbef9a,inset -1px -1px 0 #ffffff47;min-height:40px}
+    ::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#93db77,#4ab345,#2e9433)}
+    ::-webkit-scrollbar-thumb:active{background:#1b792c}
+    ::-webkit-scrollbar-corner{background:#cee4ff}
+  }
+}
 .desk::before{content:"";position:absolute;inset:0;background:linear-gradient(#083a9326,#06326d13 30%,#15355f20 58%,#001f300a)}
 .taskbar{height:50px;background:var(--xp);padding:0;gap:0;box-shadow:0 2px 7px #002f7370}
 .start,.start[aria-expanded="true"]{height:50px;border-radius:0 24px 24px 0;padding:0 24px 0 19px;color:white;font:italic bold 21px Tahoma,sans-serif;text-shadow:1px 2px 2px #134722;background:linear-gradient(#97d887,#4cb244 16%,#248c21 52%,#3ca535 86%,#166c22);box-shadow:inset -4px 0 6px #08591ca3,2px 0 4px #002d7e63}

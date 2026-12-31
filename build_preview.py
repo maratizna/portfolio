@@ -16,7 +16,7 @@ def embed(name):
 
 html = source('index.html')
 for css in ('tokens.css','maratos.css'):
-    html = html.replace(f'<link rel="stylesheet" href="{css}">', '<style>'+source(css)+'</style>')
+    html = re.sub(r'<link rel="stylesheet" href="'+re.escape(css)+r'(?:\?[^"]*)?">', lambda _: '<style>'+source(css)+'</style>', html)
 html = re.sub(r'(?<=")(?:dsh-fonts|assets)/[\w./-]+(?=")', lambda m:embed(m[0]), html)
 data = json.loads(source('data.json'))
 for work in data['works']:
