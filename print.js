@@ -77,8 +77,16 @@ function list(parent,items){
     sleeve.append(cover);
     card.append(sleeve,el('strong',w.title),el('span',w.catLabel+' · '+w.year,'meta'));
     card.onclick=()=>showProject(items,i);
-    parent.append(card);
+    if(media[w.id]?.video){
+      const wrap=el('div','','videoCard'),play=el('button','','playNow'),icon=el('i');
+      if(w.id==='concert24')wrap.classList.add('centerPlay');
+      play.setAttribute('aria-label','Смотреть видео — '+w.title);
+      icon.dataset.art=5;play.append(icon);
+      play.onclick=()=>{setupMedia(w);expandMedia()};
+      wrap.append(card,play);parent.append(wrap);
+    }else parent.append(card);
   });
+  icons();
 }
 list(shelf,featured);
 $('#amount').textContent=works.length;
@@ -139,7 +147,7 @@ const maxButton=$('#max'),viewer=$('#viewer'),stage=$('.stage');
 function maximize(on){
   library.classList.toggle('maximized',on);
   maxButton.setAttribute('aria-pressed',String(on));
-  maxButton.title=on?'Вернуть размер':'На весь экран';
+  maxButton.title=on?'Вернуть размер':'Развернуть окно';
   maxButton.setAttribute('aria-label',maxButton.title);
 }
 maxButton.onclick=()=>maximize(!library.classList.contains('maximized'));
@@ -155,8 +163,14 @@ function videoSource(link){
   }
   if(['vk.com','vkvideo.ru','vk.ru'].includes(host)){
     const m=path.match(/^\/video(-?\d+)_(\d+)$/);
-    if(m)return {src:'https://vkvideo.ru/video_ext.php?oid='+m[1]+'&id='+m[2]+'&autoplay=0'};
-    if(path==='/video_ext.php'&&u.searchParams.has('id')&&u.searchParams.has('oid'))return {src:u.href};
+    const oid=m?m[1]:u.searchParams.get('oid'), id=m?m[2]:u.searchParams.get('id');
+    if(!/^-?\d+$/.test(oid)||!/^\d+$/.test(id))return null;
+    const playerURL=new URL('/video_ext.php',host==='vkvideo.ru'?'https://vkvideo.ru':'https://vk.com');
+    const query=new URLSearchParams({oid,id});
+    const hash=u.searchParams.get('hash');
+    if(hash&&/^[a-f0-9]+$/i.test(hash))query.set('hash',hash);
+    playerURL.search=query+'&hd=2&autoplay=1&js_api=1';
+    return {src:playerURL.href,vk:true};
   }
   if(/\.(mp4|webm|m4v)$/i.test(path)||host.endsWith('.downloader.disk.yandex.ru')||host==='downloader.disk.yandex.ru')return {src:u.href,native:true};
   if(['disk.yandex.ru','disk.yandex.com','yadi.sk'].includes(host))return {link:u.href};
@@ -169,9 +183,11 @@ function setupMedia(w){
   frames=[w.image,...(cfg.gallery||[])];page=0;
   player=videoSource(cfg.video||w.link);
   mode=cfg.screen?'screen':player?.src?'movie':player?.link?'disk':'photo';
-  $('#expand').textContent=({screen:'Раскрыть страницу ↓',movie:'▶ Смотреть видео',disk:'Открыть на Диске ↗',photo:frames.length>1?'Открыть галерею':'Увеличить'})[mode];
+  $('#expand').textContent=({screen:'Раскрыть страницу ↓',movie:'Смотреть видео',disk:'Открыть на Диске ↗',photo:frames.length>1?'Открыть галерею':'Увеличить'})[mode];
   $('#preview').setAttribute('aria-label',$('#expand').textContent);
   $('#preview').classList.toggle('hasVideo',mode==='movie');
+  $('#preview').classList.toggle('centerPlay',w.id==='concert24');
+  $('#open').textContent=mode==='movie'&&w.link?.includes('vkvideo.ru')?'Открыть в VK Видео ↗':'Открыть проект ↗';
   updateSlide();
 }
 for(const pager of $$('.pager')){
@@ -202,14 +218,16 @@ function showFrame(){
   $('#zoom').hidden=mode==='movie';
   $('#zoom').textContent='Увеличить';
   const src=mode==='movie'?(media[currentWork.id]?.video||currentWork.link):currentWork.link;
+  $('#separate').hidden=mode!=='movie'||!player?.vk;
+  if(mode==='movie'&&player?.vk)$('#separate').href=player.src.replace('autoplay=1','autoplay=0');
   $('#source').hidden=!src||mode==='photo';
   if(src)$('#source').href=src;
-  $('#source').textContent=mode==='screen'?'Перейти на сайт ↗':'Открыть видео отдельно ↗';
+  $('#source').textContent=mode==='screen'?'Перейти на сайт ↗':player?.vk?'VK Видео ↗':'Открыть видео отдельно ↗';
   if(mode==='movie'){
     const node=el(player.native?'video':'iframe');
     node.title=currentWork.title;
     if(player.native){node.controls=true;node.playsInline=true;node.preload='metadata'}
-    else{node.allow='fullscreen; picture-in-picture; encrypted-media';node.allowFullscreen=true;node.referrerPolicy='strict-origin-when-cross-origin'}
+    else{node.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';node.allowFullscreen=true;node.referrerPolicy='strict-origin-when-cross-origin'}
     node.src=player.src;stage.append(node);
   }else{
     const pic=new Image();pic.alt=currentWork.title;
@@ -230,9 +248,26 @@ $('#zoom').onclick=()=>{
   $('#zoom').textContent=expanded?'Уместить':'Увеличить';
   stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,stage.scrollHeight*level);
 };
-viewer.addEventListener('close',()=>stage.replaceChildren());
+const fullButton=$('#full');
+function fullState(on){
+  viewer.classList.toggle('screenMode',on);
+  fullButton.setAttribute('aria-pressed',String(on));
+  fullButton.title=on?'Выйти из полноэкранного режима':'Развернуть на весь экран';
+  fullButton.setAttribute('aria-label',fullButton.title);
+}
+document.addEventListener('fullscreenchange',()=>fullState(document.fullscreenElement===root));
+fullButton.onclick=async()=>{
+  if(document.fullscreenElement===root){await document.exitFullscreen();return}
+  if(viewer.classList.contains('screenMode')){fullState(false);return}
+  try{await root.requestFullscreen()}catch{fullState(true)}
+};
+viewer.addEventListener('close',()=>{
+  stage.replaceChildren();
+  if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
+  fullState(false);
+});
 document.addEventListener('keydown',e=>{
-  if(!project.open||frames.length<2||stage.classList.contains('zoomed')&&viewer.open)return;
+  if((!project.open&&!viewer.open)||frames.length<2||stage.classList.contains('zoomed')&&viewer.open)return;
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();stepFrame(e.key==='ArrowRight'?1:-1)}
 });
 let gesture=null;
