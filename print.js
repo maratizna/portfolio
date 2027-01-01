@@ -36,7 +36,7 @@ async function cursors(){
   root.style.setProperty('--press','url("'+c.toDataURL()+'") 18 7');
   root.classList.add('clay');
 }
-cursors().catch(()=>root.classList.remove("clay"));
+
 const start=$('#start'), menu=$('#menu');
 function toggleMenu(show){
   menu.hidden=!show;start.setAttribute('aria-expanded',show);
@@ -48,15 +48,70 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!menu.hidden){toggleMenu(false);start.focus()}
 });
+const story=$('#history details');
+function openStory(){story.open=true}
+$$('a[href="#history"]').forEach(a=>a.addEventListener('click',openStory));
+function followHistory(){
+  if(location.hash!=='#history')return;
+  openStory();
+  $('#history').scrollIntoView();
+}
+window.addEventListener('hashchange',followHistory);
+followHistory();
+
 const photo=$('#photo');
 function frame(e){
   const r=photo.getBoundingClientRect();
   photo.style.setProperty('--x',100*(e.clientX-r.left)/r.width+'%');
   photo.style.setProperty('--y',100*(e.clientY-r.top)/r.height+'%');
 }
+function resetFrame(){
+  photo.style.removeProperty('--x');
+  photo.style.removeProperty('--y');
+}
 photo.onpointermove=e=>{if(e.pointerType==='mouse')frame(e)};
-photo.onpointerleave=()=>{photo.style.removeProperty('--x');photo.style.removeProperty('--y')};
-photo.onclick=()=>{
+photo.onpointerleave=e=>{if(e.pointerType==='mouse')resetFrame()};
+
+// Keep quick vertical swipes native. A deliberate hold moves the colour window.
+let holdTimer,origin,dragging=false,ignoreTap=false;
+function endHold(){
+  clearTimeout(holdTimer);
+  if(dragging){
+    resetFrame();
+    photo.classList.remove('dragging');
+  }
+  dragging=false;
+  origin=null;
+}
+photo.addEventListener('touchstart',e=>{
+  endHold();
+  ignoreTap=e.touches.length!==1;
+  if(ignoreTap)return;
+  origin=e.touches[0];
+  holdTimer=setTimeout(()=>{
+    dragging=ignoreTap=true;
+    photo.classList.add('dragging');
+    frame(origin);
+  },240);
+},{passive:true});
+photo.addEventListener('touchmove',e=>{
+  if(!origin)return;
+  const t=e.touches[0];
+  if(!dragging){
+    if(Math.hypot(t.clientX-origin.clientX,t.clientY-origin.clientY)>8){
+      ignoreTap=true;
+      endHold();
+    }
+    return;
+  }
+  if(e.cancelable)e.preventDefault();
+  frame(t);
+},{passive:false});
+photo.addEventListener('touchend',endHold);
+photo.addEventListener('touchcancel',endHold);
+photo.oncontextmenu=e=>e.preventDefault();
+photo.onclick=e=>{
+  if(ignoreTap&&e.detail){ignoreTap=false;return}
   const show=photo.getAttribute('aria-pressed')!=='true';
   photo.setAttribute('aria-pressed',show);
   photo.setAttribute('aria-label',show?'Вернуть растр':'Показать портрет в цвете')
@@ -77,9 +132,8 @@ function list(parent,items){
     sleeve.append(cover);
     card.append(sleeve,el('strong',w.title),el('span',w.catLabel+' · '+w.year,'meta'));
     card.onclick=()=>showProject(items,i);
-    if(media[w.id]?.video){
+    if(mediaMode(w)==='movie'){
       const wrap=el('div','','videoCard'),play=el('button','','playNow'),icon=el('i');
-      if(w.id==='concert24')wrap.classList.add('centerPlay');
       play.setAttribute('aria-label','Смотреть видео — '+w.title);
       icon.dataset.art=5;play.append(icon);
       play.onclick=()=>{setupMedia(w);expandMedia()};
@@ -110,18 +164,18 @@ function catalog(cat){
   $('#library-title').textContent='Все работы · '+items.length;
   list($('#grid'),items);
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
-  if(!library.open){maximize(false);library.showModal();}
+  if(!library.open){maximize(library,false);library.showModal();}
   $('#library .scroll').scrollTop=0;
   $('.filters [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
 }
 $$('[data-cat]').forEach(b=>b.onclick=()=>{if(menu.contains(b))start.focus();catalog(b.dataset.cat)});
 function showProject(items,i){
   const w=items[i];
-  for(const [id,value] of Object.entries({heading:w.title,lead:w.short,caption:w.imageNote,path:categories[w.cat]+' / '+w.year,category:w.catLabel+' · '+w.year})){
+  for(const [id,value] of Object.entries({heading:w.title,lead:w.short,path:categories[w.cat]+' / '+w.year,category:w.catLabel+' · '+w.year})){
     $('#'+id).textContent=value||'';
   }
   setupMedia(w);
-  $('#open').hidden=!w.link;
+  $('#open').hidden=!w.link||!!videoSource(w.link);
   if(w.link)$('#open').href=w.link;
   const desc=$('#desc');desc.replaceChildren();
   for(const [key,value] of [['Задача',w.task],['Что сделал',w.solution],['Результат',w.result],['Моя роль',w.role],['Инструменты',w.tools?.join(' · ')],['Детали',w.facts?.join(' · ')]]){
@@ -130,7 +184,7 @@ function showProject(items,i){
   $('.turn').hidden=items.length<2;
   $('#back').onclick=()=>showProject(items,(i+items.length-1)%items.length);
   $('#forward').onclick=()=>showProject(items,(i+1)%items.length);
-  if(!project.open)project.showModal();
+  if(!project.open){maximize(project,false);project.showModal()}
   $('#project .scroll').scrollTop=0;
   $('#project .close').focus({preventScroll:true});
 }
@@ -143,14 +197,17 @@ $$('dialog').forEach(modal=>{
 });
 
 
-const maxButton=$('#max'),viewer=$('#viewer'),stage=$('.stage');
-function maximize(on){
-  library.classList.toggle('maximized',on);
-  maxButton.setAttribute('aria-pressed',String(on));
-  maxButton.title=on?'Вернуть размер':'Развернуть окно';
-  maxButton.setAttribute('aria-label',maxButton.title);
+const viewer=$('#viewer'),stage=$('.stage');
+function maximize(dialog,on){
+  const button=dialog.querySelector('.bar [aria-pressed]');
+  dialog.classList.toggle('maximized',on);
+  button.setAttribute('aria-pressed',String(on));
+  button.title=on?'Вернуть размер':'Развернуть окно';
+  button.setAttribute('aria-label',button.title);
 }
-maxButton.onclick=()=>maximize(!library.classList.contains('maximized'));
+for(const dialog of [library,project]){
+  dialog.querySelector('.bar [aria-pressed]').onclick=()=>maximize(dialog,!dialog.classList.contains('maximized'));
+}
 function videoSource(link){
   if(!link)return null;
   let u;
@@ -177,17 +234,25 @@ function videoSource(link){
   return null;
 }
 let currentWork,frames=[],page=0,mode='photo',player;
+function mediaMode(w){
+  const cfg=media[w.id]||{};
+  if(cfg.screen)return 'screen';
+  if(cfg.gallery?.length&&!cfg.video)return 'photo';
+  const video=videoSource(cfg.video||w.link);
+  if(video?.src)return 'movie';
+  return video?.link?'disk':'photo';
+}
 function setupMedia(w){
   currentWork=w;
   const cfg=media[w.id]||{};
   frames=[w.image,...(cfg.gallery||[])];page=0;
   player=videoSource(cfg.video||w.link);
-  mode=cfg.screen?'screen':player?.src?'movie':player?.link?'disk':'photo';
+  mode=mediaMode(w);
+  if(mode!=='photo')frames.length=1;
+  $('#preview').classList.toggle('gallery',frames.length>1);
   $('#expand').textContent=({screen:'Раскрыть страницу ↓',movie:'Смотреть видео',disk:'Открыть на Диске ↗',photo:frames.length>1?'Открыть галерею':'Увеличить'})[mode];
   $('#preview').setAttribute('aria-label',$('#expand').textContent);
   $('#preview').classList.toggle('hasVideo',mode==='movie');
-  $('#preview').classList.toggle('centerPlay',w.id==='concert24');
-  $('#open').textContent=mode==='movie'&&w.link?.includes('vkvideo.ru')?'Открыть в VK Видео ↗':'Открыть проект ↗';
   updateSlide();
 }
 for(const pager of $$('.pager')){
@@ -204,7 +269,6 @@ function stepFrame(by){
 }
 function updateSlide(){
   $('#image').src=frames[page];$('#image').alt=currentWork.title;
-  $('#caption').textContent=page?'Кадр '+(page+1)+' из '+frames.length:currentWork.imageNote||'';
   $$('.pager').forEach(p=>{
     p.hidden=frames.length<2;
     p.querySelector('span').textContent=(page+1)+' / '+frames.length;
@@ -214,12 +278,9 @@ function showFrame(){
   stage.replaceChildren();
   stage.className='stage '+mode;
   $('#viewerTitle').textContent=currentWork.title;
-  $('#mediaCaption').textContent=mode==='screen'?'Снимок страницы':mode==='movie'?'':$('#caption').textContent;
   $('#zoom').hidden=mode==='movie';
-  $('#zoom').textContent='Увеличить';
+  zoomLabel(false);
   const src=mode==='movie'?(media[currentWork.id]?.video||currentWork.link):currentWork.link;
-  $('#separate').hidden=mode!=='movie'||!player?.vk;
-  if(mode==='movie'&&player?.vk)$('#separate').href=player.src.replace('autoplay=1','autoplay=0');
   $('#source').hidden=!src||mode==='photo';
   if(src)$('#source').href=src;
   $('#source').textContent=mode==='screen'?'Перейти на сайт ↗':player?.vk?'VK Видео ↗':'Открыть видео отдельно ↗';
@@ -231,7 +292,7 @@ function showFrame(){
     node.src=player.src;stage.append(node);
   }else{
     const pic=new Image();pic.alt=currentWork.title;
-    pic.onerror=()=>stage.replaceChildren(el('p','Не удалось загрузить изображение. Закрой просмотр и открой проект по ссылке.'));
+    pic.onerror=()=>pic.isConnected&&stage.replaceChildren(el('p','Не удалось загрузить изображение. Закрой просмотр и открой проект по ссылке.'));
     pic.src=mode==='screen'?media[currentWork.id].screen:frames[page];stage.append(pic);
   }
   stage.scrollTo(0,0);
@@ -242,10 +303,16 @@ function expandMedia(){
   stage.tabIndex=0;stage.focus({preventScroll:true});
 }
 $('#preview').onclick=$('#expand').onclick=expandMedia;
+function zoomLabel(expanded){
+  const btn=$('#zoom');
+  btn.title=btn.textContent=expanded?'Уместить':'Увеличить';
+  btn.setAttribute('aria-label',btn.title);
+  btn.setAttribute('aria-pressed',String(expanded));
+}
 $('#zoom').onclick=()=>{
   const level=stage.scrollTop/(stage.scrollHeight||1);
   const expanded=stage.classList.toggle('zoomed');
-  $('#zoom').textContent=expanded?'Уместить':'Увеличить';
+  zoomLabel(expanded);
   stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,stage.scrollHeight*level);
 };
 const fullButton=$('#full');
@@ -279,6 +346,89 @@ stage.addEventListener('touchend',e=>{
   gesture=null;
 },{passive:true});
 
+
+// Browser-owned scrollbars can replace a custom pointer. Leave scrolling,
+// keyboard and touch on the real scroll areas, and mirror only the tracks.
+function addTrack(box,across=false){
+  const main=box===root;
+  const rail=el('div','','rail'+(main?' page':'')+(across?' across':''));
+  const grip=el('span');
+  rail.setAttribute('aria-hidden','true');
+  rail.append(grip);
+  (main?document.body:box.parentElement).append(rail);
+  const position=across?'scrollLeft':'scrollTop',axis=across?'clientX':'clientY';
+  const size=across?'width':'height';
+  let range=0,travel=0,drag=null;
+  function paint(){
+    if(!rail.hidden)grip.style.transform='translate'+(across?'X':'Y')+'('+box[position]*travel/range+'px)';
+  }
+  function measure(){
+    const visible=across?box.clientWidth:box.clientHeight;
+    const total=across?box.scrollWidth:box.scrollHeight;
+    range=total-visible;
+    rail.hidden=range<=0||!visible;
+    if(rail.hidden)return;
+    const length=visible-(box===stage?12:0);
+    if(!main){
+      rail.style.top=box.offsetTop+(across?box.clientHeight-9:0)+'px';
+      if(across)rail.style.left=box.offsetLeft+'px';
+      rail.style[size]=length+'px';
+    }
+    const thumb=Math.min(length,Math.max(32,length*visible/total));
+    travel=length-thumb;
+    grip.style[size]=thumb+'px';
+    paint();
+  }
+  function move(e){
+    if(drag===null||!travel)return;
+    const pos=e[axis]-rail.getBoundingClientRect()[across?'left':'top']-drag;
+    box.scrollTo({[across?'left':'top']:range*pos/travel,behavior:'instant'});
+  }
+  rail.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();
+    rail.setPointerCapture(e.pointerId);
+    drag=e.target===grip?e[axis]-grip.getBoundingClientRect()[across?'left':'top']:grip.getBoundingClientRect()[size]/2;
+    box.classList.add('dragScroll');
+    move(e);
+  };
+  rail.onpointermove=move;
+  rail.onlostpointercapture=()=>{drag=null;box.classList.remove('dragScroll')};
+  if(!main)rail.addEventListener('wheel',e=>{
+    if(e.ctrlKey)return;
+    e.preventDefault();
+    const delta=across?(e.deltaX||e.deltaY):e.deltaY;
+    box[position]+=delta*(e.deltaMode===1?16:1);
+  },{passive:false});
+  (main?document:box).addEventListener('scroll',paint,{passive:true});
+  const resize=new ResizeObserver(measure);
+  if(main)resize.observe(document.body);
+  else{
+    const watch=()=>{
+      resize.disconnect();
+      resize.observe(box);
+      resize.observe(box.parentElement);
+      for(const child of box.children)resize.observe(child);
+      measure();
+    };
+    new MutationObserver(watch).observe(box,{childList:true});
+    watch();
+  }
+  window.addEventListener('resize',measure);
+  measure();
+}
+cursors().then(()=>{
+  if(!CSS.supports('scrollbar-width','none'))return;
+  const fine=matchMedia('(pointer:fine) and (forced-colors:none)');
+  function enableTracks(){
+    if(!fine.matches)return;
+    fine.removeEventListener('change',enableTracks);
+    for(const area of [root,...$$('.scroll'),stage])addTrack(area);
+    for(const area of [shelf,$('.filters'),stage])addTrack(area,true);
+  }
+  fine.addEventListener('change',enableTracks);
+  enableTracks();
+}).catch(()=>root.classList.remove('clay'));
 
 }).catch(e=>{document.querySelector('#loadError').hidden=false;console.error(e)});
 (function(){ const doc=document;

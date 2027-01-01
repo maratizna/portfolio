@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" sizes="160x160" href="assets/print/folder-160.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/print/cursor-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/print/cursor-32.png">
 <title>Марат Алиев — медиадизайнер</title>
 <meta name="description" content="Марат Алиев, медиадизайнер из Самары. Дизайн, видео, анимация и сайты."><meta name="theme-color" content="#1935ac">
-<link rel="preload" href="assets/print/lift.jpg" as="image"><link rel="stylesheet" href="paper.css?v=clay2"></head>
+<link rel="preload" href="assets/print/lift.jpg" as="image"><link rel="stylesheet" href="paper.css?v=clay3"></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -14,8 +15,8 @@
 <button id="start" aria-expanded="false" aria-controls="menu"><span class="tiles" aria-hidden="true"></span>Пуск</button>
 
 <nav><a href="#featured">Избранное</a><button data-cat="all">Все работы</button><a href="#history">История</a></nav>
-<div class="connect"><a href="#contacts">Контакты</a><a href="https://t.me/mumin_fox" target="_blank" rel="noopener" class="handle"><i data-art="11"></i>@mumin_fox</a></div>
-<div id="menu" hidden><strong>Марат Алиев</strong><a href="#featured"><i data-art="7"></i>Избранное</a><button data-cat="all"><img class="portfolioIcon" src="assets/print/folder-160.png" width="38" height="38" alt="">Все работы</button><a href="#history"><i data-art="13"></i>История</a><a href="#contacts"><i data-art="11"></i>Контакты</a></div>
+<div class="connect"><a href="#contacts">Контакты</a></div>
+<div id="menu" hidden><strong>Марат Алиев</strong><a href="#featured"><i data-art="7"></i>Избранное</a><button data-cat="all"><img class="portfolioIcon" src="assets/print/cursor-128.png" width="38" height="38" alt="">Все работы</button><a href="#history"><i data-art="13"></i>История</a><a href="#contacts">Контакты</a></div>
 </div></header>
 <main class="wrap">
 <section class="hero" aria-label="Марат Алиев, медиадизайнер">
@@ -35,7 +36,7 @@
 <div class="section-title"><i data-art="7"></i><h2>Избранные работы</h2>
 <div class="arrows"><button id="prev" aria-label="Назад"><i data-art="10"></i></button><button id="next" aria-label="Вперёд"><i data-art="10"></i></button></div></div>
 <div id="shelf" tabindex="0" aria-label="Избранные проекты"></div>
-<button id="all" data-cat="all"><img class="portfolioIcon" src="assets/print/folder-160.png" width="38" height="38" alt="">Все работы <span id="amount"></span><span aria-hidden="true">↗</span></button>
+<button id="all" data-cat="all"><img class="portfolioIcon" src="assets/print/cursor-128.png" width="38" height="38" alt="">Все работы <span id="amount"></span><span aria-hidden="true">↗</span></button>
 </section>
 <section id="history">
 <details><summary><i data-art="13"></i><h2>История</h2><span>2024—2027</span><i data-art="9"></i></summary>
@@ -166,21 +167,20 @@
 <div><a class="write" href="https://t.me/mumin_fox" target="_blank" rel="noopener"><i data-art="11"></i>Написать в Telegram ↗</a><dl class="contact-rows">
               <div class="crow"><dt>Телефон</dt><dd><a href="tel:+79519888130">+7 951 988-81-30</a></dd></div>
               <div class="crow"><dt>Почта</dt><dd><a href="mailto:yamaratizna@yandex.ru">yamaratizna@yandex.ru</a></dd></div>
-              <div class="crow"><dt>Telegram</dt><dd><a href="https://t.me/mumin_fox" target="_blank" rel="noopener">@mumin_fox</a></dd></div>
             </dl></div>
 </section>
 <footer><span>Марат Алиев · Самара</span><a id="ownerPanelBtn" href="admin.html" hidden><span id="ownerPanelLabel">Панель управления</span></a><a href="#top">Наверх ↑</a></footer>
 </main>
 <dialog id="library" aria-labelledby="library-title">
-<div class="bar"><img class="portfolioIcon" src="assets/print/folder-160.png" width="38" height="38" alt=""><h2 id="library-title">Все работы</h2><button id="max" aria-pressed="false" aria-label="Развернуть окно" title="Развернуть окно"></button><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
+<div class="bar"><img class="portfolioIcon" src="assets/print/cursor-128.png" width="38" height="38" alt=""><h2 id="library-title">Все работы</h2><button id="max" aria-pressed="false" aria-label="Развернуть окно" title="Развернуть окно"></button><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
 <div class="filters"></div><div class="scroll"><div id="grid"></div></div>
 </dialog>
 <dialog id="project" aria-labelledby="heading">
-<div class="bar"><img class="portfolioIcon" src="assets/print/folder-160.png" width="38" height="38" alt=""><span id="path"></span><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
+<div class="bar"><img class="portfolioIcon" src="assets/print/cursor-128.png" width="38" height="38" alt=""><span id="path"></span><button id="projectMax" aria-pressed="false" aria-label="Развернуть окно" title="Развернуть окно"></button><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
 <div class="scroll"><article>
 <div class="visual"><button id="preview" class="sleeve" aria-label="Рассмотреть работу"><img id="image" alt=""><i data-art="5" aria-hidden="true"></i></button>
 <div class="mediaRow"><button id="expand"></button><div class="pager"></div></div>
-<p id="caption"></p></div>
+</div>
 <div class="about"><div class="meta" id="category"></div><h2 id="heading"></h2>
 <p id="lead"></p><a id="open" target="_blank" rel="noopener">Открыть проект ↗</a>
 <div id="desc"></div></div></article>
@@ -189,8 +189,8 @@
 <dialog id="viewer" aria-labelledby="viewerTitle">
 <div class="bar"><span id="viewerTitle"></span><button id="full" aria-pressed="false" aria-label="Развернуть на весь экран" title="Развернуть на весь экран"></button><button class="close" aria-label="Закрыть просмотр"><i data-art="8"></i></button></div>
 <div class="stage"></div>
-<div class="mediaFoot"><span id="mediaCaption"></span><div class="pager"></div><button id="zoom">Увеличить</button><a id="separate" hidden target="_blank" rel="noopener">Плеер в новой вкладке ↗</a><a id="source" target="_blank" rel="noopener">Открыть в источнике ↗</a></div>
+<div class="mediaFoot"><div class="pager"></div><button id="zoom">Увеличить</button><a id="source" target="_blank" rel="noopener">Открыть в источнике ↗</a></div>
 </dialog>
 <img hidden id="sheet" alt="" src="assets/print/clay.png">
 <p id="loadError" hidden>Не удалось загрузить работы. Обновите страницу.</p>
-<script src="print.js?v=clay2"></script></body></html>
+<script src="print.js?v=clay3"></script></body></html>
