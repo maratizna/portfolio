@@ -1,32 +1,19 @@
-"""Assemble a local, single-file preview with the current projects and media."""
+"""Create a file:// preview without starting a server or contacting the admin API."""
 from pathlib import Path
-from base64 import b64encode
-import mimetypes, json, re
-
-base = Path(__file__).resolve().parent
-def source(name):
-    return (base/name).read_text(encoding='utf-8-sig')
-
-def embed(name):
-    path = (base/name).resolve()
-    if not path.is_relative_to(base):
-        raise ValueError('External file')
-    mime = mimetypes.guess_type(name)[0] or 'application/octet-stream'
-    return 'data:'+mime+';base64,'+b64encode(path.read_bytes()).decode('ascii')
-
-html = source('index.html')
-for css in ('tokens.css','maratos.css'):
-    html = re.sub(r'<link rel="stylesheet" href="'+re.escape(css)+r'(?:\?[^"]*)?">', lambda _: '<style>'+source(css)+'</style>', html)
-html = re.sub(r'(?<=")(?:dsh-fonts|assets)/[\w./-]+(?=")', lambda m:embed(m[0]), html)
-data = json.loads(source('data.json'))
-for work in data['works']:
-    work['image'] = embed(work['image'])
-js = source('portfolio.js')
-# File previews never connect to the admin service.
-js = js[:js.index('  /* ---------- вход владельца')]+'})();'
-payload = json.dumps(data,ensure_ascii=False).replace('<', r'\u003c')
-js = js.replace("fetch('data.json', { cache: 'no-store' })", 'Promise.resolve(new Response(JSON.stringify('+payload+')))')
-html = re.sub(r'<script src="portfolio\.js(?:\?[^"]*)?"></script>', lambda _: '<script>'+js+'</script>', html)
-out = base.parent/'MaratOS.html'
-out.write_text(html, encoding='utf8')
-print('MaratOS.html', out.stat().st_size, 'bytes')
+import json,re,shutil,base64
+base=Path(__file__).resolve().parent
+out=base.parent/'MaratOS-preview'
+out.mkdir(exist_ok=True)
+def read(file):
+    return (base/file).read_text('utf-8-sig')
+data=json.loads(read('data.json'))
+data['media']=json.loads(read('media.json'))
+html=read('index.html')
+html=html.replace('<link rel="stylesheet" href="paper.css">','<style>'+read('paper.css')+'</style>')
+html=re.sub(r'<a id="ownerPanelBtn".*?</a>', '', html)
+html=html.replace('src="assets/print/clay.png"','src="data:image/png;base64,'+base64.b64encode((base/'assets/print/clay.png').read_bytes()).decode('ascii')+'"')
+js=read('print.js').split('media])=>{',1)[1].split('}).catch(e=>{document.querySelector',1)[0]
+body=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
+html=html.replace('<script src="print.js"></script>', '<script>const {works,categories,media}='+body+';'+js+'</script>')
+shutil.copytree(base/'assets',out/'assets',dirs_exist_ok=True)
+(out/'index.html').write_text(html,encoding='utf-8')

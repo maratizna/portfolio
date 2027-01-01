@@ -1,504 +1,44 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Марат Алиев — медиадизайнер · MaratOS</title>
-<meta name="description" content="Дизайн, видео, анимация и сайты для студенческой сцены СоцГума. 2024—2026: от участника до руководителя медиа-направления.">
-<meta name="theme-color" content="#1554A8">
-<meta name="dsh-design" content="web 1280x800">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 13h14l4 4h22v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z' fill='%23F2B70A' stroke='%238A6400'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="tokens.css">
-<style>
-/* ---------- база ---------- */
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none !important}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:#0A1C2B;color:var(--ink);font-family:var(--font-sans);font-size:var(--t-16);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img{max-width:100%;display:block}
-a{color:var(--blue-700);text-underline-offset:2px}
-a:hover{text-decoration:underline}
-button{font:inherit;color:inherit}
-h1,h2,h3,h4,p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-:focus-visible{outline:var(--focus);outline-offset:2px}
-.taskbar :focus-visible,.desk :focus-visible{outline:var(--focus-light);outline-offset:2px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:fixed;left:12px;top:8px;z-index:200;transform:translateY(-200%);background:var(--face);color:var(--ink);font-family:var(--font-chrome);font-size:12px;padding:8px 12px;border:1px solid var(--blue-900);border-radius:var(--r)}
-.skip:focus{transform:none}
-/* ---------- обои ---------- */
-.desk{position:fixed;inset:0;z-index:0;overflow:hidden;background:#C9DED3}
-.wall-art{position:absolute;inset:0;width:100%;height:100%}
-.wall-grain{position:absolute;inset:0;background-image:radial-gradient(rgba(20,32,46,.16) .5px,transparent .5px);background-size:3px 3px;opacity:.32;mix-blend-mode:multiply}
-.wall-vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,25,50,.30) 100%)}
-/* ---------- таскбар ---------- */
-.taskbar{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;display:flex;align-items:center;gap:var(--s-2);padding:0 var(--s-2);background:linear-gradient(180deg,#3A7BD5 0%,#1554A8 46%,#0A3C7D 100%);border-bottom:1px solid #062A5C;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 6px rgba(0,0,0,.28)}
-.start{display:flex;align-items:center;gap:var(--s-2);height:32px;padding:0 12px 0 7px;border:0;border-radius:var(--r);background:linear-gradient(180deg,#FBF7E7 0%,#DAD5C1 100%);box-shadow:var(--bevel-out);font-family:var(--font-chrome);font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink);cursor:pointer;flex:0 0 auto}
-.start svg{width:18px;height:18px}
-.brand{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 0 0 12px;height:30px;border-left:1px solid rgba(255,255,255,.28);color:#fff;font-family:var(--font-chrome);line-height:1.1;min-width:0}
-.brand b{font-size:12px;font-weight:600;white-space:nowrap;letter-spacing:0}
-.tabs{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
-.tab{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--r);font-family:var(--font-chrome);font-size:12px;letter-spacing:.01em;color:#EAF2FE;text-decoration:none;white-space:nowrap}
-.tab:hover{background:#3A7BD5;color:#fff;text-decoration:none}
-.tab[aria-current="true"]{background:var(--face);color:var(--blue-900);box-shadow:var(--bevel-in-soft);font-weight:600}
-/* ---------- пуск ---------- */
-.start-menu{position:fixed;top:48px;left:8px;width:318px;z-index:70;background:var(--face);border:1px solid var(--blue-900);border-radius:var(--r);box-shadow:0 14px 34px rgba(0,0,0,.44);overflow:hidden;transform-origin:top left;animation:menu-in var(--dur) var(--ease)}
-@keyframes menu-in{from{opacity:0;transform:translateY(-6px) scaleY(.97)}to{opacity:1;transform:none}}
-.start-head{display:flex;align-items:center;gap:var(--s-3);padding:10px 12px;background:linear-gradient(180deg,#2A6BC4,#0A3C7D);color:#fff}
-.start-head img{width:40px;height:40px;object-fit:cover;object-position:50% 26%;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
-.start-head b{display:block;font-size:14px;font-weight:600}
-.menu-list{padding:var(--s-1)}
-.menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:0 10px;border:0;border-radius:1px;background:transparent;font-size:13.5px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
-.menu-item:hover,.menu-item:focus-visible{background:var(--blue-700);color:#fff;text-decoration:none}
-.menu-item svg{width:20px;height:20px;flex:0 0 20px}
-.menu-item .mi-note{margin-left:auto;font-family:var(--font-chrome);font-size:12px;color:var(--muted);letter-spacing:.04em}
-.menu-item:hover .mi-note{color:#CFE0F7}
-.menu-sep{height:1px;margin:var(--s-1) var(--s-2);background:var(--line-2)}
-.start-foot{display:flex;justify-content:space-between;padding:7px 12px;background:linear-gradient(180deg,#2A6BC4,#0A3C7D);color:#fff;font-family:var(--font-chrome);font-size:12px;letter-spacing:.04em}
-/* ---------- каркас ---------- */
-main{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:88px 40px 72px}
-.section{margin-top:72px}
-.marker{display:flex;align-items:center;gap:10px;margin:0 0 10px 2px;font-family:var(--font-chrome);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#FDFCF8;text-shadow:1px 1px 0 rgba(10,25,50,.65)}
-.marker span{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 4px;background:rgba(10,60,125,.55);border:1px solid rgba(255,255,255,.45);border-radius:2px;font-size:12px;letter-spacing:.06em;text-shadow:none}
-.marker::after{content:"";flex:1;height:1px;background:rgba(253,252,248,.38)}
-/* ---------- окно ---------- */
-.win{background:var(--face);border:1px solid var(--blue-900);border-radius:var(--r);box-shadow:var(--shadow-window);overflow:hidden;position:relative}
-.win-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 5px 0 7px;background:linear-gradient(180deg,#4D91F2 0%,#1554A8 48%,#0F4790 100%);color:#fff;user-select:none}
-.win-bar h2{margin:0;font-family:var(--font-chrome);font-size:12px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win-ico{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px}
-.win-ico svg{width:17px;height:17px}
-.win-btns{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}
-.wbtn{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:1px;background:linear-gradient(180deg,#FDFBF2,#D9D4C0);box-shadow:var(--bevel-out);font-family:var(--font-chrome);font-size:12px;line-height:1;color:var(--ink);cursor:pointer}
-.wbtn:hover{background:linear-gradient(180deg,#fff,#E9E4D0)}
-.wbtn:active{box-shadow:var(--bevel-in);transform:translate(1px,1px)}
-.wbtn.close{background:linear-gradient(180deg,#F08A80,#D24A3F);color:#fff;font-size:13px}
-.wbtn.close:hover{background:linear-gradient(180deg,#F79C92,#E04A3F)}
-.win-toolbar{display:flex;align-items:center;gap:var(--s-3);height:30px;padding:0 12px;background:var(--face);border-bottom:1px solid var(--line-2);font-family:var(--font-chrome);font-size:12px;color:var(--muted)}
-.win-toolbar .path{color:var(--ink-2);background:var(--paper);border:1px solid var(--line-2);border-radius:1px;padding:1px 7px;box-shadow:var(--bevel-in-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
-.win-toolbar .right{margin-left:auto;white-space:nowrap}
-.win-body{background:var(--paper);padding:32px 36px}
-.win.is-wide{position:fixed;inset:0;z-index:120;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden}
-.win.is-wide .win-bar,.win.is-wide .win-toolbar{flex:0 0 auto}
-.win.is-wide .win-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-body.win-full{overflow:hidden}
-body.win-full main{z-index:auto}
-.restore{display:block;margin:10px auto 0;padding:6px 14px;border:0;border-radius:var(--r);background:linear-gradient(180deg,#FBF7E7,#DAD5C1);box-shadow:var(--bevel-out);font-family:var(--font-chrome);font-size:12px;color:var(--ink);cursor:pointer}
-.restore:hover{background:linear-gradient(180deg,#fff,#E7E2CE)}
-/* ---------- кнопки ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 18px;border:0;border-radius:var(--r);font-family:var(--font-chrome);font-size:12px;font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer}
-.btn:hover{text-decoration:none}
-.btn-primary{background:linear-gradient(180deg,#2A6BC4,#0F4790);color:#fff;box-shadow:var(--bevel-out),0 1px 3px rgba(10,25,50,.35)}
-.btn-primary:hover{background:linear-gradient(180deg,#3A7BD5,#1554A8)}
-.btn-primary:active{box-shadow:var(--bevel-in);transform:translate(1px,1px)}
-.btn-secondary{background:linear-gradient(180deg,#FDFBF2,#DED9C6);color:var(--ink);box-shadow:var(--bevel-out-soft)}
-.btn-secondary:hover{background:linear-gradient(180deg,#fff,#E7E2CE)}
-.btn-secondary:active{box-shadow:var(--bevel-in-soft);transform:translate(1px,1px)}
-.btn-sm{height:30px;padding:0 12px;font-size:12px}
-/* ---------- история ---------- */
-.section-lead{font-size:18px;line-height:1.5;letter-spacing:-.01em;max-width:68ch;margin-bottom:30px}
-.sub{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--font-chrome);font-size:12px;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--blue-700)}
-.sub::after{content:"";flex:1;height:1px;background:var(--line-2)}
-.sub .count{font-size:12px;color:var(--muted);letter-spacing:.06em;order:3}
-.roles-table{width:100%;border-collapse:collapse;margin-bottom:34px;font-size:14px}
-.roles-table th{padding:0 14px 7px 0;border-bottom:1px solid var(--line);text-align:left;font-family:var(--font-chrome);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.roles-table td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line-3);vertical-align:top;color:var(--ink-2)}
-.roles-table td:first-child{width:142px;font-family:var(--font-chrome);font-size:12px;line-height:1.45;color:var(--muted);white-space:nowrap}
-.roles-table strong{display:block;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
-.roles-table small{display:block;margin-top:1px;font-size:12px;line-height:1.35;color:var(--muted)}
-.roles-table td:last-child{width:34%;font-size:12.5px;line-height:1.45;color:var(--muted)}
-.timeline{position:relative;padding-bottom:2px}
-.timeline::before{content:"";position:absolute;left:103px;top:5px;bottom:26px;width:1px;background:var(--line)}
-.tl{display:grid;grid-template-columns:88px 30px minmax(0,1fr);padding-bottom:22px;position:relative}
-.tl-date{padding-top:1px;font-family:var(--font-chrome);font-size:12px;line-height:1.4;color:var(--muted)}
-.tl-dot{position:relative}
-.tl-dot::before{content:"";position:absolute;left:11px;top:5px;width:9px;height:9px;background:var(--paper);border:1px solid var(--blue-700);border-radius:1px;box-shadow:0 0 0 3px var(--paper)}
-.tl-body{padding-left:14px;min-width:0}
-.tl h4{font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.012em;margin-bottom:3px}
-.tl p{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:62ch;margin-bottom:7px}
-.tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
-.tag{display:inline-block;padding:1px 6px;background:var(--face);border:1px solid var(--line-2);border-radius:2px;font-family:var(--font-chrome);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.tl-link{display:inline-block;padding:4px 0;margin:-4px 0;font-family:var(--font-chrome);font-size:12px;color:var(--blue-700);border-bottom:1px solid rgba(21,84,168,.35);text-decoration:none;word-break:break-word}
-.tl-link:hover{text-decoration:none;border-bottom-color:var(--blue-700)}
-/* ---------- работы ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line-2)}
-.fbtn{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 9px;border:0;border-radius:var(--r);background:linear-gradient(180deg,#FDFBF2,#E4DFCC);box-shadow:var(--bevel-out-soft);font-family:var(--font-chrome);font-size:12px;color:var(--ink-2);cursor:pointer}
-.fbtn:hover{background:linear-gradient(180deg,#fff,#EDE8D5)}
-.fbtn[aria-pressed="true"]{background:var(--face-2);box-shadow:var(--bevel-in-soft);color:var(--blue-900);font-weight:600}
-.fbtn b{font-weight:500;font-size:12px;color:var(--muted)}
-.fbtn[aria-pressed="true"] b{color:var(--blue-700)}
-.works-intro{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.card:hover{transform:translateY(-2px);border-color:var(--blue-500);box-shadow:0 4px 12px rgba(10,25,50,.18);text-decoration:none}
-.card:active{transform:translate(1px,1px);box-shadow:none}
-.card-body{display:flex;flex-direction:column;flex:1;gap:4px;padding:11px 13px 12px}
-.card-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--font-chrome);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.card-top .cat{color:var(--blue-700)}
-.card h3{font-size:15px;line-height:1.28;font-weight:600;letter-spacing:-.012em}
-.card p{font-size:12px;line-height:1.42;color:var(--muted)}
-.card-link{display:flex;align-items:flex-start;gap:4px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line-3);font-family:var(--font-chrome);font-size:12px;color:var(--blue-700);white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;overflow-wrap:anywhere}
-.card-link i{font-style:normal;flex:0 0 auto;padding-top:2px}
-/* ---------- кейсы: карточки, поиск, модалка ---------- */
-.works-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
-.search{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 280px;max-width:420px}
-.search span{font-family:var(--font-chrome);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
-.search input{width:100%;min-width:0;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);box-shadow:var(--bevel-in-soft);font-family:var(--font-sans);font-size:14px;color:var(--ink)}
-.search input:focus{outline:2px solid var(--blue-700);outline-offset:1px}
-.works-tools .works-note{margin:0;font-family:var(--font-chrome);font-size:12px;color:var(--muted)}
-.works-empty{margin:22px 0 4px;padding:18px;border:1px dashed var(--line);background:var(--face);font-size:14px;color:var(--ink-2)}
-.card{appearance:none;width:100%;padding:0;text-align:left;font:inherit;cursor:pointer}
-.card:focus-visible{outline:2px solid var(--blue-700);outline-offset:3px}
-.card-media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#0E1A2A;border-bottom:1px solid var(--line-2)}
-.card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 260ms var(--ease)}
-.card:hover .card-media img{transform:scale(1.035)}
-.card-badge{position:absolute;left:9px;top:9px;z-index:1;padding:3px 6px;background:rgba(10,25,50,.78);border:1px solid rgba(255,255,255,.28);color:#FDFCF8;font-family:var(--font-chrome);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-.card-title{display:block;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
-.card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.42;color:var(--muted)}
-.card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:9px;border-top:1px solid var(--line-3)}
-.card-role{font-family:var(--font-chrome);font-size:11px;line-height:1.35;color:var(--muted);min-width:0;overflow-wrap:anywhere}
-.card-open{flex:0 0 auto;font-family:var(--font-chrome);font-size:12px;color:var(--blue-700);white-space:nowrap}
-.card-open i{font-style:normal}
-.admin-link{color:var(--blue-700);text-decoration:none;border-bottom:1px solid rgba(21,84,168,.35)}
-.admin-link:hover{text-decoration:none;border-bottom-color:var(--blue-700)}
-/* ---------- вход владельца ---------- */
-.owner-bar{display:flex;justify-content:flex-end;margin-top:32px;padding:0 2px 2px}
-.owner-entry{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.34);border-radius:var(--r);background:rgba(10,25,50,.28);color:#EAF2FE;font-family:var(--font-chrome);font-size:11.5px;letter-spacing:.02em;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.14) inset;opacity:.8;backdrop-filter:blur(4px);transition:opacity .15s ease,background .15s ease}
-.owner-entry:hover{opacity:1;background:rgba(10,25,50,.52);text-decoration:none}
-.owner-entry:active{transform:translateY(1px)}
-.owner-entry:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.owner-entry svg{width:14px;height:14px;flex:0 0 14px}
-@media (max-width:820px){.owner-bar{justify-content:center;margin-top:26px}.owner-entry{min-height:36px;padding:0 14px;font-size:12px}}
-body.modal-open{overflow:hidden}
-.case-modal{position:fixed;inset:0;z-index:1200;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;padding:18px}
-.case-modal[hidden]{display:none}
-.case-backdrop{position:absolute;inset:0;background:rgba(8,18,32,.62);backdrop-filter:blur(3px)}
-.case-win{position:relative;display:flex;flex-direction:column;width:min(1120px,100%);max-height:min(92vh,900px);background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 70px rgba(4,12,24,.45),0 2px 0 #fff inset;animation:caseIn 180ms cubic-bezier(.2,.8,.2,1)}
-@keyframes caseIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
-.case-win .win-bar{flex:0 0 auto}
-.case-toolbar{flex:0 0 auto}
-.case-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);flex:1;min-height:0;overflow:hidden}
-.case-media{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;padding:16px;background:#0E1A2A;overflow:hidden}
-.case-media img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;border:1px solid rgba(255,255,255,.16);background:#0A1320}
-.case-note{margin:0;font-family:var(--font-chrome);font-size:11px;line-height:1.4;color:#AFC3DA}
-.case-copy{min-width:0;padding:20px 24px 22px;overflow:auto}
-.case-kicker{margin:0 0 7px;font-family:var(--font-chrome);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-700)}
-.case-copy h3{margin:0 0 10px;font-size:24px;line-height:1.15;letter-spacing:-.03em}
-.case-summary{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink-2)}
-.case-facts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 18px}
-.case-facts span{padding:2px 7px;border:1px solid var(--line-2);background:var(--face);font-family:var(--font-chrome);font-size:11px;color:var(--ink-2)}
-.case-section{margin:0 0 16px}
-.case-section h4{margin:0 0 5px;font-family:var(--font-chrome);font-size:11px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
-.case-section p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
-.case-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0;padding-top:12px;border-top:1px solid var(--line-3);font-family:var(--font-chrome);font-size:11px;line-height:1.45;color:var(--muted)}
-.case-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:2px}
-.case-actions .btn{min-height:38px}
-.case-link-note{margin:8px 0 0;font-family:var(--font-chrome);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-@media (max-width:820px){
-  .works-tools{display:block}
-  .search{max-width:none;margin-bottom:10px}
-  .works-tools .works-note{font-size:11px}
-  .fbtn{height:36px}
-  .search input{height:40px}
-  .case-modal{padding:0;height:100dvh}
-  .case-win{width:100%;height:100%;min-height:0;max-height:100%;border:0}
-  .case-body{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
-  .case-media{padding:12px}
-  .case-media img{max-height:34vh}
-  .case-copy{padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));overflow:visible}
-  .case-copy h3{font-size:21px}
-  .case-win .wbtn{width:32px;height:26px}
-}
-@media (prefers-reduced-motion:reduce){
-  .case-win{animation:none}
-  .card-media img{transition:none}
-}
-
-/* ---------- сцена ---------- */
-/* ---------- контакты ---------- */
-#contacts .win-body{padding-left:12px;padding-right:12px}
-.contact-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items:start}
-.portrait{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);background:var(--blue-100);box-shadow:inset 0 0 0 1px #fff,0 1px 3px rgba(10,25,50,.22)}
-.id-card h3{margin-top:12px;font-size:20px;line-height:1.2;letter-spacing:-.02em}
-.id-card p{margin-top:3px;font-family:var(--font-chrome);font-size:12px;line-height:1.5;color:var(--muted)}
-.contact-main .sub:first-child{margin-top:2px}
-.contact-rows{margin:0 0 26px}
-.crow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line-3);font-size:14px}
-.crow dt{font-family:var(--font-chrome);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:2px}
-.crow dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.crow dd a{display:inline-block;padding:4px 2px;margin:-4px -2px}
-.edu{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-bottom:26px;max-width:100%}
-.contact-actions{display:flex;flex-wrap:wrap;gap:8px}
-/* ---------- подвал ---------- */
-/* ---------- адаптив ---------- */
-@media (max-width:980px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-  .icons{grid-template-columns:repeat(4,1fr);max-width:420px;padding-top:0}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-  .contact-grid{grid-template-columns:180px minmax(0,1fr);gap:24px}
-}
-@media (max-width:820px){
-  .tabs{display:none}
-  main{padding-top:76px}
-  .win-body{padding:26px 24px}
-  .hero-win .win-body{padding:26px 24px}
-  .roles-table td:first-child{width:118px}
-  .timeline::before{left:85px}
-  .tl{grid-template-columns:70px 28px minmax(0,1fr)}
-}
-@media (max-width:640px){
-  :root{--pad:20px}
-  .taskbar{height:48px;padding:0 6px}
-  .start{height:34px}
-  .brand{padding-left:8px;flex:1 1 auto;overflow:hidden}
-  .brand b{overflow:hidden;text-overflow:ellipsis}
-  .start-menu{left:0;right:0;top:48px;width:auto;max-height:calc(100vh - 48px);overflow:auto;border-radius:0 0 2px 2px}
-  .cta{gap:8px}
-  .cta .btn{flex:1 1 100%;height:44px}
-  main{padding:70px 20px 56px}
-  .section{margin-top:52px}
-  .win-bar{height:48px;gap:8px;padding:0 8px 0 9px}
-  .win-ico{width:20px;height:20px;flex:0 0 20px}
-  .win-ico svg{width:20px;height:20px}
-  .win-btns{gap:4px}
-  .wbtn{width:36px;height:36px;border-radius:1px;font-size:16px}
-  .wbtn.close{font-size:18px}
-  .win-toolbar{height:32px;gap:8px}
-  .win-toolbar .path{max-width:58%}
-  .win-body,.hero-win .win-body{padding:22px 18px}
-  h1{font-size:clamp(40px,13vw,56px)}
-  .lead{font-size:18px}
-  .body{font-size:14.5px}
-  .stat{padding:0 12px}
-  .stat b{font-size:19px}
-  .icons{grid-template-columns:1fr 1fr;max-width:none;gap:18px 8px;padding-top:2px}
-  .roles-table thead{display:none}
-  .roles-table,.roles-table tbody,.roles-table tr,.roles-table td{display:block;width:100%}
-  .roles-table tr{padding:11px 0;border-bottom:1px solid var(--line-3)}
-  .roles-table td{border:0;padding:0 0 3px}
-  .roles-table td:first-child{width:auto;font-size:12px;letter-spacing:.04em}
-  .roles-table td:last-child{width:auto;font-size:12px;color:var(--muted)}
-  .timeline::before{display:none}
-  .tl{grid-template-columns:minmax(0,1fr);padding:0 0 20px 0}
-  .tl-date{font-size:12px;margin-bottom:4px}
-  .tl-dot{display:none}
-  .tl-body{padding-left:0}
-  .tl h4{font-size:16px}
-  .tl p{font-size:13.5px}
-  .grid{grid-template-columns:1fr}
-  .cover{aspect-ratio:16/10}
-  .contact-grid{grid-template-columns:1fr;gap:22px}
-  .id-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
-  .portrait{width:112px}
-  .id-card h3{margin-top:4px}
-  .start-menu{width:calc(100vw - 16px);max-width:360px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .start-menu{animation:none}
-  .card{transition:none}
-}
-</style>
-<link rel="stylesheet" href="maratos.css?v=2.3">
-</head>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Марат Алиев — медиадизайнер</title>
+<meta name="description" content="Марат Алиев, медиадизайнер из Самары. Дизайн, видео, анимация и сайты."><meta name="theme-color" content="#1935ac">
+<link rel="preload" href="assets/print/lift.jpg" as="image"><link rel="stylesheet" href="paper.css"></head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="g-fold-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#F5BE1A"/><stop offset="1" stop-color="#C98A00"/></linearGradient>
-    <linearGradient id="g-fold-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset=".5" stop-color="#E8A800"/><stop offset="1" stop-color="#A96C00"/></linearGradient>
-    <linearGradient id="g-fold-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE98F"/><stop offset=".35" stop-color="#FFC928"/><stop offset=".75" stop-color="#F0A800"/><stop offset="1" stop-color="#C98A00"/></linearGradient>
-    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".28" stop-color="#E6EBEF"/><stop offset=".62" stop-color="#B6C1CB"/><stop offset="1" stop-color="#7C8A98"/></linearGradient>
-    <linearGradient id="g-metal2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7F9"/><stop offset=".5" stop-color="#C8D2DA"/><stop offset="1" stop-color="#8996A2"/></linearGradient>
-    <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD4FF"/><stop offset=".45" stop-color="#2A7BD4"/><stop offset="1" stop-color="#0A2E6B"/></linearGradient>
-    <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F4F7F8"/><stop offset="1" stop-color="#D7E0E6"/></linearGradient>
-    <linearGradient id="g-paper-fold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FF"/><stop offset="1" stop-color="#B8CEE2"/></linearGradient>
-    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB6FF"/><stop offset=".5" stop-color="#2A6BC4"/><stop offset="1" stop-color="#0A3C7D"/></linearGradient>
-    <linearGradient id="g-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DC4FF"/><stop offset=".4" stop-color="#2A7BD4"/><stop offset="1" stop-color="#0A2E6B"/></linearGradient>
-    <linearGradient id="g-plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEAFE"/><stop offset=".5" stop-color="#8FBBF7"/><stop offset="1" stop-color="#2A6BC4"/></linearGradient>
-    <linearGradient id="g-plane-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D91F2"/><stop offset="1" stop-color="#0A3C7D"/></linearGradient>
-    <linearGradient id="g-plane-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8D8FF"/></linearGradient>
-    <radialGradient id="g-globe" cx=".3" cy=".25" r=".85"><stop offset="0" stop-color="#9FE0FF"/><stop offset=".4" stop-color="#2A7BD4"/><stop offset="1" stop-color="#0A2E6B"/></radialGradient>
-    <linearGradient id="g-cont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD07A"/><stop offset="1" stop-color="#3E8B46"/></linearGradient>
-    <radialGradient id="g-lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7FD4FF"/><stop offset=".45" stop-color="#1B5FA8"/><stop offset="1" stop-color="#07182B"/></radialGradient>
-    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset=".5" stop-color="#E04A3F"/><stop offset="1" stop-color="#9E1E15"/></linearGradient>
-    <clipPath id="clip-globe"><circle cx="22" cy="23" r="15.2"/></clipPath>
-  </defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="plate" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".65 .5 0 0 .11  .65 .5 0 0 .11  .65 .5 0 0 .11  0 0 0 1 0"/></filter>
+</defs></svg>
+<header><div class="topbar wrap">
+<button id="start" aria-expanded="false" aria-controls="menu"><span class="tiles" aria-hidden="true"></span>Пуск</button>
 
-  <defs><image id="desktop-sheet" href="assets/desktop-icons.png" width="1672" height="941"/></defs>
-  <clipPath id="shape-folder"><path d="M91 379L89 160Q90 151 102 132Q107 123 116 122L185 114Q195 114 201 121L216 141L322 128Q345 126 346 152L362 150Q387 150 385 175L360 334Q357 350 341 353L115 401Q91 402 91 379Z"/></clipPath>
-  <symbol id="i-folder" viewBox="81 105 314 306">
-    <use href="#desktop-sheet" clip-path="url(#shape-folder)"/>
-  </symbol>
-  <clipPath id="shape-globe"><path d="M696 353L669 367L646 255L747 304L744 321L729 328L747 358L743 373L719 388Z M755 250A140 144 0 1 1 475 250A140 144 0 1 1 755 250Z"/></clipPath>
-  <symbol id="i-globe" viewBox="466 96 298 308">
-    <use href="#desktop-sheet" clip-path="url(#shape-globe)"/>
-  </symbol>
-  <clipPath id="shape-film"><path d="M879 313Q814 256 875 198L921 171Q922 158 932 153L1008 120Q1019 116 1034 121Q1048 114 1067 118L1087 105Q1112 99 1130 125Q1149 157 1125 173L1125 226L1188 237Q1203 239 1202 253V376Q1193 393 1181 390L1053 359L960 400Q951 404 941 400L896 381Q884 377 882 362Z"/></clipPath>
-  <symbol id="i-film" viewBox="837 96 374 316">
-    <use href="#desktop-sheet" clip-path="url(#shape-film)"/>
-  </symbol>
-  <clipPath id="shape-design"><path d="M1287 318V135Q1287 119 1303 119H1473Q1490 119 1490 135V169C1625 156 1650 349 1510 369L1520 388Q1522 403 1508 403H1330Q1315 403 1320 388L1353 332H1299Q1287 330 1287 318Z"/></clipPath>
-  <symbol id="i-design" viewBox="1278 108 335 307">
-    <use href="#desktop-sheet" clip-path="url(#shape-design)"/>
-  </symbol>
-  <clipPath id="shape-doc"><path d="M267 507Q267 492 284 492H449Q454 492 461 499L522 561Q527 565 527 574V809Q527 824 512 824H282Q267 824 267 809Z"/></clipPath>
-  <symbol id="i-doc" viewBox="258 482 278 351">
-    <use href="#desktop-sheet" clip-path="url(#shape-doc)"/>
-  </symbol>
-  <clipPath id="shape-animation"><path d="M652 546Q652 529 669 529H952Q968 529 968 546V787Q968 803 953 803H667Q652 803 652 787Z"/></clipPath>
-  <symbol id="i-animation" viewBox="642 519 337 296">
-    <use href="#desktop-sheet" clip-path="url(#shape-animation)"/>
-  </symbol>
-  <clipPath id="shape-photos"><path d="M1063 579Q1061 569 1073 568L1150 556L1152 533Q1154 528 1160 528L1212 531L1217 507Q1218 500 1226 502L1300 518L1333 522L1376 539L1380 548L1445 572Q1453 575 1450 583L1384 809Q1382 818 1374 815L1329 802L1112 832Q1104 832 1102 825Z"/></clipPath>
-  <symbol id="i-photos" viewBox="1054 491 405 351">
-    <use href="#desktop-sheet" clip-path="url(#shape-photos)"/>
-  </symbol>
-  <symbol id="i-mail" viewBox="0 0 48 48">
-    <rect x="5" y="12" width="38" height="25" rx="3" fill="url(#g-paper)" stroke="#2A3B4C" stroke-width="1.4"/>
-    <path d="M6.2 15.2L24 27l17.8-11.8V14c0-1.1-.9-2-2-2H8.2c-1.1 0-2 .9-2 2z" fill="url(#g-blue)" stroke="#0A2E5A" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M6.2 15.2L24 27l17.8-11.8" fill="none" stroke="#8FBBF7" stroke-width=".9" opacity=".7"/>
-    <path d="M6 35l12-9M42 35l-12-9" fill="none" stroke="#AAB6C2" stroke-width="1.2"/>
-    <circle cx="24" cy="26.8" r="1.6" fill="url(#g-red)" stroke="#7A1410" stroke-width=".5"/>
-    <path d="M9 13.2h5" stroke="#FFFFFF" stroke-width="1.3" opacity=".6"/>
-  </symbol>
-
-  
-
-  <symbol id="i-send" viewBox="0 0 48 48">
-    <path d="M6 22L42 7 31 41l-8-12z" fill="url(#g-plane)" stroke="#0A2E5A" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M42 7L23 29l8 12z" fill="url(#g-plane-dark)" stroke="#0A2E5A" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M6 22L42 7 23 29z" fill="url(#g-plane-light)" opacity=".9"/>
-    <path d="M42 7L23 29" stroke="#DCEAFE" stroke-width="1" opacity=".8"/>
-    <path d="M9 23.5L29 16" stroke="#FFFFFF" stroke-width="1" opacity=".5"/>
-  </symbol>
-
-  
-</svg>
-<a class="skip" href="#main">Перейти к содержанию</a>
-<div class="desk" aria-hidden="true"></div>
-<header class="taskbar">
-  <button class="start" id="startBtn" type="button" aria-expanded="false" aria-controls="startMenu" aria-haspopup="true">
-    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="8" height="8" fill="#E04A3F"/>
-      <rect x="11" y="1" width="8" height="8" fill="#3E7D4F"/>
-      <rect x="1" y="11" width="8" height="8" fill="#1554A8"/>
-      <rect x="11" y="11" width="8" height="8" fill="#F2B70A"/>
-      <rect x="9" y="1" width="2" height="18" fill="#FBF7E7"/>
-      <rect x="1" y="9" width="18" height="2" fill="#FBF7E7"/>
-    </svg>
-    <span class="start-label">Пуск</span>
-  </button>
-  <a class="os-logo" href="#main">Marat<span>OS</span></a>
-  <nav class="tabs" aria-label="Разделы страницы">
-    <a class="tab" href="#featured">Избранное</a>
-    <a class="tab" href="#works">Все работы</a>
-    <a class="tab" href="#history">История</a>
-  </nav>
-  <a class="contact-tab" href="#contacts"><svg aria-hidden="true"><use href="#i-mail"/></svg>Контакты</a>
-</header>
-<div class="start-menu" id="startMenu" hidden>
-  <div class="start-head">
-    <img src="assets/portrait.webp" alt="" width="40" height="40">
-    <div><b>Марат Алиев</b></div>
-  </div>
-  <div class="menu-list">
-    <a class="menu-item" href="#featured"><svg aria-hidden="true"><use href="#i-photos"/></svg>Избранные работы</a>
-    <a class="menu-item" href="#works"><svg aria-hidden="true"><use href="#i-folder"/></svg>Работы<span class="mi-note" id="menuCount"></span></a>
-    <a class="menu-item" href="#history"><svg aria-hidden="true"><use href="#i-doc"/></svg>История<span class="mi-note">02</span></a>
-    <a class="menu-item" href="#contacts"><svg aria-hidden="true"><use href="#i-mail"/></svg>Контакты</a>
-    <div class="menu-sep"></div>
-    <a class="menu-item" href="https://t.me/mumin_fox" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Telegram<span class="mi-note">@mumin_fox</span></a>
-  </div>
-  <div class="start-foot"><span>2024—2026</span><span>Самара</span></div>
+<nav><a href="#featured">Избранное</a><button data-cat="all">Все работы</button><a href="#history">История</a></nav>
+<div class="connect"><a href="#contacts">Контакты</a><a href="https://t.me/mumin_fox" target="_blank" rel="noopener" class="handle"><i data-art="11"></i>@mumin_fox</a></div>
+<div id="menu" hidden><strong>Марат Алиев</strong><a href="#featured"><i data-art="7"></i>Избранное</a><button data-cat="all"><i data-art="2"></i>Все работы</button><a href="#history"><i data-art="13"></i>История</a><a href="#contacts"><i data-art="11"></i>Контакты</a></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Марат Алиев, медиадизайнер">
+<button id="photo" aria-label="Показать портрет в цвете" aria-pressed="false">
+<span class="ink"><span class="negative"></span></span><span class="reveal"></span>
+<span class="selection"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i data-art="0"></i></span>
+</button>
+<div class="type"><h1>Марат<br>Алиев</h1><p>медиадизайнер</p></div>
+<div class="folders" aria-label="Разделы портфолио">
+<button data-cat="design"><i data-art="4"></i>Дизайн</button>
+<button data-cat="video"><i data-art="3"></i>Видео</button>
+<button data-cat="animation"><i data-art="5"></i>Анимация</button>
+<button data-cat="sites"><i data-art="6"></i>Сайты</button>
 </div>
-<main id="main">
-  <section class="profile" aria-labelledby="hero-title">
-    <div class="signature">
-      <img src="assets/portrait.webp" width="104" height="104" alt="">
-      <div><h1 id="hero-title">Марат Алиев</h1><p>Медиадизайнер</p></div>
-    </div>
-    <nav class="shortcuts" aria-label="Быстрый доступ">
-      <a class="shortcut" href="#works" data-icon-filter="all"><svg aria-hidden="true"><use href="#i-folder"/></svg>Работы</a>
-      <a class="shortcut" href="#works" data-icon-filter="design"><svg aria-hidden="true"><use href="#i-design"/></svg>Дизайн</a>
-      <a class="shortcut" href="#works" data-icon-filter="video"><svg aria-hidden="true"><use href="#i-film"/></svg>Видео</a>
-      <a class="shortcut" href="#works" data-icon-filter="animation"><svg aria-hidden="true"><use href="#i-animation"/></svg>Анимация</a>
-      <a class="shortcut" href="#works" data-icon-filter="sites"><svg aria-hidden="true"><use href="#i-globe"/></svg>Сайты</a>
-    </nav>
-  </section>
-
-  <section id="featured" aria-labelledby="featured-title">
-    <div class="feature-head">
-      <svg aria-hidden="true"><use href="#i-photos"/></svg>
-      <h2 id="featured-title">Избранные работы</h2>
-      <div class="carousel-nav">
-        <span id="position"></span>
-        <button type="button" id="prev" aria-label="Предыдущие работы" aria-controls="strip" disabled>←</button>
-        <button type="button" id="next" aria-label="Следующие работы" aria-controls="strip" disabled>→</button>
-      </div>
-    </div>
-    <div id="strip" tabindex="0" role="group" aria-label="Лента избранных работ"></div>
-  </section>
-
-  <section class="section" id="works" aria-labelledby="works-title">
-    <p class="marker"><span>01</span> Все работы</p>
-    <div class="win">
-      <div class="win-bar">
-        <span class="win-ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
-        <h2 id="works-title">Все работы</h2>
-        <div class="win-btns">
-          <button class="wbtn" type="button" data-act="min" aria-label="Свернуть окно">–</button>
-          <button class="wbtn" type="button" data-act="max" aria-label="Развернуть окно">□</button>
-          <button class="wbtn close" type="button" data-act="close" aria-label="Закрыть окно">×</button>
-        </div>
-      </div>
-      <div class="win-toolbar">
-        <span class="path">C:\Марат\Портфолио</span>
-        <span id="worksCount">19 объектов</span>
-        <span class="right">2024—2026</span>
-      </div>
-      <div class="win-body">
-        <div class="explorer-tools">
-          <div class="filters" role="group" aria-label="Фильтр работ по типу">
-            <button class="fbtn" type="button" data-filter="all" aria-pressed="true">Все <b></b></button>
-            <button class="fbtn" type="button" data-filter="design" aria-pressed="false">Дизайн <b></b></button>
-            <button class="fbtn" type="button" data-filter="video" aria-pressed="false">Видео <b></b></button>
-            <button class="fbtn" type="button" data-filter="animation" aria-pressed="false">Анимация <b></b></button>
-            <button class="fbtn" type="button" data-filter="sites" aria-pressed="false">Сайты <b></b></button>
-          </div>
-          <label class="search" for="worksSearch"><span class="sr-only">Поиск работ</span><input id="worksSearch" type="search" placeholder="Поиск по работам" autocomplete="off"></label>
-        </div>
-        <div class="grid" id="worksGrid"></div>
-        <button id="moreWorks" class="btn btn-secondary" aria-controls="worksGrid" aria-expanded="false" hidden>Показать все работы</button>
-        <p class="works-empty" id="worksEmpty" hidden>Ничего не найдено. Сбросьте фильтр или запрос.</p>
-        <noscript><p class="works-empty">Для просмотра кейсов включите JavaScript.</p></noscript>
-        <p class="sr-only" id="worksLive" aria-live="polite"></p>
-      </div>
-    </div>
-    <button class="restore" type="button" hidden>Открыть окно «Работы»</button>
-  </section>
-
-
-
-  <section class="section" id="history" aria-labelledby="history-title">
-    <p class="marker"><span>02</span> История</p>
-    <div class="win">
-      <div class="win-bar">
-        <span class="win-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
-        <h2 id="history-title">История — 2024—2026</h2>
-        <div class="win-btns">
-          <button class="wbtn" type="button" data-act="min" aria-label="Свернуть окно">–</button>
-          <button class="wbtn" type="button" data-act="max" aria-label="Развернуть окно">□</button>
-          <button class="wbtn close" type="button" data-act="close" aria-label="Закрыть окно">×</button>
-        </div>
-      </div>
-      <div class="win-toolbar">
-        <span class="path">C:\Марат\История</span>
-        <span>10 событий</span>
-        <span class="right">4 роли</span>
-      </div>
-      <div class="win-body">
-        <p class="section-lead">В 2024 году я начал с афиш для студенческих мероприятий. С 2025 года руковожу двумя медиакомандами СоцГума.</p>
-        <details id="journey"><summary>Роли и хронология</summary>
-        <h3 class="sub">Роли</h3>
+</section>
+<section id="featured">
+<div class="section-title"><i data-art="7"></i><h2>Избранные работы</h2>
+<div class="arrows"><button id="prev" aria-label="Назад"><i data-art="10"></i></button><button id="next" aria-label="Вперёд"><i data-art="10"></i></button></div></div>
+<div id="shelf" tabindex="0" aria-label="Избранные проекты"></div>
+<button id="all" data-cat="all"><i data-art="2"></i>Все работы <span id="amount"></span><span aria-hidden="true">↗</span></button>
+</section>
+<section id="history">
+<details><summary><i data-art="13"></i><h2>История</h2><span>2024—2027</span><i data-art="9"></i></summary>
+<div class="story"><h3 class="sub">Роли</h3>
         <table class="roles-table">
           <thead>
             <tr><th scope="col">Период</th><th scope="col">Роль</th><th scope="col">Где</th></tr>
@@ -618,106 +158,38 @@ body.modal-open{overflow:hidden}
               <div class="tl-meta"><span class="tag">лендинг</span><a class="tl-link" href="https://festival-tvorcha.tilda.ws/" target="_blank" rel="noopener">festival-tvorcha.tilda.ws</a></div>
             </div>
           </li>
-        </ol>
-        </details>
-      </div>
-    </div>
-    <button class="restore" type="button" hidden>Открыть окно «История»</button>
-  </section>
-
-  <section class="section" id="contacts" aria-labelledby="contacts-title">
-    <p class="marker"><span>03</span> Контакты</p>
-    <div class="win">
-      <div class="win-bar">
-        <span class="win-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-        <h2 id="contacts-title">Марат Алиев — контакты</h2>
-        <div class="win-btns">
-          <button class="wbtn" type="button" data-act="min" aria-label="Свернуть окно">–</button>
-          <button class="wbtn" type="button" data-act="max" aria-label="Развернуть окно">□</button>
-          <button class="wbtn close" type="button" data-act="close" aria-label="Закрыть окно">×</button>
-        </div>
-      </div>
-      <div class="win-toolbar">
-        <span class="path">C:\Марат\Контакты</span>
-        <span>карточка</span>
-        <span class="right">Самара</span>
-      </div>
-      <div class="win-body">
-        <div class="contact-grid">
-          <div class="id-card">
-            <img class="portrait" src="assets/portrait.webp" alt="Портрет Марата Алиева" width="720" height="720">
-            <h3>Марат Алиев</h3>
-            <p>Самара</p>
-          </div>
-          <div class="contact-main">
-            <h3 class="sub">Коротко обо мне</h3>
-            <p class="bio">Я медиадизайнер из Самары. Оформляю события от первой афиши до анимации на сцене. Снимаю и монтирую концертные видео, собираю страницы регистрации на Tilda.</p>
-            <h3 class="sub">Связаться</h3>
-            <dl class="contact-rows">
+        </ol></div></details>
+</section>
+<section id="contacts">
+<div><h2>Марат Алиев</h2><p class="bio">Я медиадизайнер из Самары. Оформляю события от первой афиши до анимации на сцене. Снимаю и монтирую концертные видео, собираю страницы регистрации на Tilda.</p><details><summary>Образование</summary><p class="edu">Самарский национальный исследовательский университет имени академика С. П. Королёва.<br>«Социология», 4 курс · 2023—2027.</p></details></div>
+<div><a class="write" href="https://t.me/mumin_fox" target="_blank" rel="noopener"><i data-art="11"></i>Написать в Telegram ↗</a><dl class="contact-rows">
               <div class="crow"><dt>Телефон</dt><dd><a href="tel:+79519888130">+7 951 988-81-30</a></dd></div>
               <div class="crow"><dt>Почта</dt><dd><a href="mailto:yamaratizna@yandex.ru">yamaratizna@yandex.ru</a></dd></div>
               <div class="crow"><dt>Telegram</dt><dd><a href="https://t.me/mumin_fox" target="_blank" rel="noopener">@mumin_fox</a></dd></div>
-            </dl>
-            <h3 class="sub">Образование</h3>
-            <p class="edu">Самарский национальный исследовательский университет имени академика С. П. Королёва.<br>«Социология», 4 курс · 2023—2027.</p>
-            <div class="contact-actions">
-              <a class="btn btn-primary" href="https://t.me/mumin_fox" target="_blank" rel="noopener">Написать в Telegram</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="restore" type="button" hidden>Открыть окно «Контакты»</button>
-  </section>
-
-  <footer class="owner-bar" aria-label="Управление сайтом">
-    <a class="owner-entry" id="ownerPanelBtn" href="admin.html" aria-label="Открыть панель управления сайтом" hidden>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a2.4 2.4 0 0 0-2.4 2.4v1H4.9A1.3 1.3 0 0 0 3.6 6.3v6.1a1.3 1.3 0 0 0 1.3 1.3h6.2a1.3 1.3 0 0 0 1.3-1.3V6.3a1.3 1.3 0 0 0-1.3-1.3H10.4V4A2.4 2.4 0 0 0 8 1.6Zm-1.4 3.4V4a1.4 1.4 0 0 1 2.8 0v1Z" fill="currentColor"/></svg>
-      <span id="ownerPanelLabel">Панель управления</span>
-    </a>
-  </footer>
+            </dl></div>
+</section>
+<footer><span>Марат Алиев · Самара</span><a id="ownerPanelBtn" href="admin.html" hidden><span id="ownerPanelLabel">Панель управления</span></a><a href="#top">Наверх ↑</a></footer>
 </main>
-
-<div class="case-modal" id="caseModal" hidden>
-  <div class="case-backdrop" data-close></div>
-  <div class="case-win" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-describedby="caseSummary" tabindex="-1">
-    <div class="win-bar">
-      <span class="win-ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
-      <h2 id="caseTitle">Кейс</h2>
-      <div class="win-btns">
-        <button class="wbtn close" type="button" data-close aria-label="Закрыть кейс">×</button>
-      </div>
-    </div>
-    <div class="win-toolbar case-toolbar">
-      <span class="path" id="casePath">C:\Марат\Кейсы</span>
-      <span id="caseYear"></span>
-      <span class="right" id="caseKicker"></span>
-    </div>
-    <div class="case-body">
-      <div class="case-media">
-        <img id="caseImage" src="" alt="" width="1200" height="750">
-        <p class="case-note" id="caseNote"></p>
-        <nav id="related" aria-label="Части проекта" hidden></nav>
-      </div>
-      <div class="case-copy" id="caseCopy">
-        <p class="case-kicker" id="caseKickerTop"></p>
-        <h3 id="caseHeading"></h3>
-        <p class="case-summary" id="caseSummary"></p>
-        <div class="case-facts" id="caseFacts"></div>
-        <div class="case-section"><h4>Задача</h4><p id="caseTask"></p></div>
-        <div class="case-section"><h4>Что сделал</h4><p id="caseSolution"></p></div>
-        <div class="case-section"><h4>Результат</h4><p id="caseResult"></p></div>
-        <div class="case-meta"><span id="caseRole"></span><span id="caseTools"></span></div>
-        <div class="case-actions">
-          <a class="btn btn-primary" id="caseLink" href="#" target="_blank" rel="noopener">Открыть проект <span aria-hidden="true">↗</span></a>
-          <button class="btn" type="button" data-close>Закрыть</button>
-        </div>
-        <p class="case-link-note" id="caseLinkNote"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="portfolio.js?v=2.3"></script>
-</body>
-</html>
+<dialog id="library" aria-labelledby="library-title">
+<div class="bar"><i data-art="2"></i><h2 id="library-title">Все работы</h2><button id="max" aria-pressed="false" aria-label="На весь экран" title="На весь экран"></button><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
+<div class="filters"></div><div class="scroll"><div id="grid"></div></div>
+</dialog>
+<dialog id="project" aria-labelledby="heading">
+<div class="bar"><i data-art="2"></i><span id="path"></span><button class="close" aria-label="Закрыть"><i data-art="8"></i></button></div>
+<div class="scroll"><article>
+<div class="visual"><button id="preview" class="sleeve" aria-label="Рассмотреть работу"><img id="image" alt=""></button>
+<div class="mediaRow"><button id="expand"></button><div class="pager"></div></div>
+<p id="caption"></p></div>
+<div class="about"><div class="meta" id="category"></div><h2 id="heading"></h2>
+<p id="lead"></p><a id="open" target="_blank" rel="noopener">Открыть проект ↗</a>
+<div id="desc"></div></div></article>
+<div class="turn"><button id="back">← Назад</button><button id="forward">Дальше →</button></div></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+<div class="bar"><span id="viewerTitle"></span><button class="close" aria-label="Закрыть просмотр"><i data-art="8"></i></button></div>
+<div class="stage"></div>
+<div class="mediaFoot"><span id="mediaCaption"></span><div class="pager"></div><button id="zoom">Увеличить</button><a id="source" target="_blank" rel="noopener">Открыть в источнике ↗</a></div>
+</dialog>
+<img hidden id="sheet" alt="" src="assets/print/clay.png">
+<p id="loadError" hidden>Не удалось загрузить работы. Обновите страницу.</p>
+<script src="print.js"></script></body></html>

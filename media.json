@@ -1,0 +1,73 @@
+{
+  "vesna26": {
+    "gallery": [
+      "assets/print/gallery/image16.png",
+      "assets/print/gallery/image14.png",
+      "assets/print/gallery/image13.png"
+    ]
+  },
+  "vesna25": {
+    "gallery": [
+      "assets/print/gallery/image9.png",
+      "assets/print/gallery/image10.png",
+      "assets/print/gallery/image7.png"
+    ]
+  },
+  "debuts25": {
+    "gallery": [
+      "assets/print/gallery/image19.png",
+      "assets/print/gallery/image22.png",
+      "assets/print/gallery/image20.png"
+    ]
+  },
+  "gala25": {
+    "gallery": [
+      "assets/print/gallery/image24.png",
+      "assets/print/gallery/image23.png"
+    ]
+  },
+  "school25": {
+    "gallery": [
+      "assets/print/gallery/image17.png"
+    ]
+  },
+  "anim-vesna25": {
+    "gallery": [
+      "assets/print/gallery/image29.png",
+      "assets/print/gallery/image30.png"
+    ]
+  },
+  "anim-debut25": {
+    "gallery": [
+      "assets/print/gallery/image32.png",
+      "assets/print/gallery/image33.png"
+    ]
+  },
+  "catalog26": {
+    "screen": "assets/print/screens/catalog26.jpg"
+  },
+  "festival24": {
+    "screen": "assets/print/screens/festival24.jpg"
+  },
+  "hotels25": {
+    "screen": "assets/print/screens/hotels25.jpg"
+  },
+  "site-gala25": {
+    "screen": "assets/print/screens/site-gala25.jpg"
+  },
+  "site-vesna25": {
+    "screen": "assets/print/screens/site-vesna25.jpg"
+  },
+  "soblazn25": {
+    "screen": "assets/print/screens/soblazn25.jpg"
+  },
+  "socgumsu": {
+    "screen": "assets/print/screens/socgumsu.jpg"
+  },
+  "vesna24": {
+    "screen": "assets/print/screens/vesna24.jpg"
+  },
+  "concert24": {
+    "video": "https://vk.com/video-150555026_456239070"
+  }
+}
