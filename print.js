@@ -5,6 +5,8 @@ async function readFile(file){
   return res.json()
 }
 Promise.all([readFile('data.json'),readFile('media.json').catch(()=>({}))]).then(([{works,categories},media])=>{
+const covers={"assets/cases/vesna-star.png": "assets/print/fast/vesna-star.webp", "assets/cases/ice-fire.png": "assets/print/fast/ice-fire.webp", "assets/cases/debuts-show.png": "assets/print/fast/debuts-show.webp", "assets/cases/debut-socfac24.png": "assets/print/fast/debut-socfac24.webp", "assets/cases/animation-gold.png": "assets/print/fast/animation-gold.webp", "assets/cases/debut-animation.png": "assets/print/fast/debut-animation.webp"};
+for(const w of works)w.image=covers[w.image]||w.image;
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 
@@ -143,6 +145,12 @@ function list(parent,items){
   icons();
 }
 list(shelf,featured);
+const portrait=new Image();
+portrait.src=getComputedStyle($('.negative')).backgroundImage.slice(5,-2);
+Promise.allSettled([portrait.decode(),img.decode(),document.fonts.ready,
+  ...$$('#shelf img').map(cover=>cover.decode())]).then(()=>{
+  window.dispatchEvent(new Event('portfolio-ready'));
+});
 $('#amount').textContent=works.length;
 function arrows(){
   $('#prev').disabled=shelf.scrollLeft<2;
@@ -256,19 +264,65 @@ function setupMedia(w){
   updateSlide();
 }
 for(const pager of $$('.pager')){
-  const left=el('button','←'),right=el('button','→'),counter=el('span');
+  const left=el('button'),right=el('button'),counter=el('span');
+  for(const button of [left,right]){
+    const arrow=el('i');
+    arrow.dataset.art=10;
+    button.append(arrow);
+  }
   left.setAttribute('aria-label','Предыдущий кадр');right.setAttribute('aria-label','Следующий кадр');
   counter.setAttribute('aria-live','polite');
   left.onclick=()=>stepFrame(-1);right.onclick=()=>stepFrame(1);
   pager.append(left,counter,right);
 }
+icons();
 function stepFrame(by){
   page=(page+by+frames.length)%frames.length;
   updateSlide();
   if(viewer.open)showFrame();
 }
+// A fresh node for every request prevents old pixels and late responses
+// from becoming visible after rapid navigation.
+function loadPicture(box,src){
+  const pic=new Image();
+  pic.alt=currentWork.title;
+  pic.decoding='async';
+  if(box===stage)stage.replaceChildren(pic);
+  else{pic.id='image';$('#image').replaceWith(pic)}
+  box.setAttribute('aria-busy','true');
+  const notice=el('span','','loading');
+  notice.setAttribute('role','status');
+  notice.setAttribute('aria-label','Загружаем изображение');
+  box.querySelector('.loading')?.remove();
+  box.append(notice);
+  const slow=setTimeout(()=>{
+    if(notice.isConnected)notice.textContent='Лепим быстрее…';
+  },2200);
+  pic.src=src;
+  pic.decode().then(()=>{
+    if(!pic.isConnected)return;
+    notice.remove();
+    box.setAttribute('aria-busy','false');
+  }).catch(()=>{
+    if(!pic.isConnected)return;
+    box.setAttribute('aria-busy','false');
+    box.classList.add('failed');
+    notice.classList.add('retry');
+    notice.removeAttribute('aria-label');
+    notice.textContent='Не загрузилось. Повторить';
+    if(box===stage){
+      const retry=el('button',notice.textContent);
+      retry.onclick=()=>{
+        if(mode==='photo'&&project.open)updateSlide();
+        loadPicture(box,src);
+      };
+      notice.replaceChildren(retry);
+    }
+  }).finally(()=>clearTimeout(slow));
+  box.classList.remove('failed');
+}
 function updateSlide(){
-  $('#image').src=frames[page];$('#image').alt=currentWork.title;
+  loadPicture($('#preview'),frames[page]);
   $$('.pager').forEach(p=>{
     p.hidden=frames.length<2;
     p.querySelector('span').textContent=(page+1)+' / '+frames.length;
@@ -277,6 +331,7 @@ function updateSlide(){
 function showFrame(){
   stage.replaceChildren();
   stage.className='stage '+mode;
+  stage.removeAttribute('aria-busy');
   $('#viewerTitle').textContent=currentWork.title;
   $('#zoom').hidden=mode==='movie';
   zoomLabel(false);
@@ -291,9 +346,7 @@ function showFrame(){
     else{node.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';node.allowFullscreen=true;node.referrerPolicy='strict-origin-when-cross-origin'}
     node.src=player.src;stage.append(node);
   }else{
-    const pic=new Image();pic.alt=currentWork.title;
-    pic.onerror=()=>pic.isConnected&&stage.replaceChildren(el('p','Не удалось загрузить изображение. Закрой просмотр и открой проект по ссылке.'));
-    pic.src=mode==='screen'?media[currentWork.id].screen:frames[page];stage.append(pic);
+    loadPicture(stage,mode==='screen'?media[currentWork.id].screen:frames[page]);
   }
   stage.scrollTo(0,0);
 }
@@ -302,7 +355,8 @@ function expandMedia(){
   showFrame();viewer.showModal();
   stage.tabIndex=0;stage.focus({preventScroll:true});
 }
-$('#preview').onclick=$('#expand').onclick=expandMedia;
+$('#preview').onclick=()=>$('#preview').classList.contains('failed')?updateSlide():expandMedia();
+$('#expand').onclick=expandMedia;
 function zoomLabel(expanded){
   const btn=$('#zoom');
   btn.title=btn.textContent=expanded?'Уместить':'Увеличить';
@@ -355,6 +409,7 @@ function addTrack(box,across=false){
   const grip=el('span');
   rail.setAttribute('aria-hidden','true');
   rail.append(grip);
+  rail.scrollArea=box;
   (main?document.body:box.parentElement).append(rail);
   const position=across?'scrollLeft':'scrollTop',axis=across?'clientX':'clientY';
   const size=across?'width':'height';
@@ -430,7 +485,76 @@ cursors().then(()=>{
   enableTracks();
 }).catch(()=>root.classList.remove('clay'));
 
-}).catch(e=>{document.querySelector('#loadError').hidden=false;console.error(e)});
+// Middle-click to latch, or hold and drag. Keep links and form controls native.
+let stopPan=null;
+document.addEventListener('mousedown',e=>{
+  if(stopPan){stopPan();if(e.button===1)e.preventDefault();return}
+  if(e.button!==1||!root.classList.contains('clay')||
+     e.target.closest('a,input,textarea,select,video,[contenteditable]'))return;
+  const dialog=e.target.closest('dialog');
+  const box=e.target.closest('.rail')?.scrollArea||e.target.closest('.scroll,.stage,#shelf,.filters')||
+    (dialog?dialog.querySelector('.scroll,.stage'):root);
+  if(!box||(!dialog&&$('dialog[open]')))return;
+  const horizontal=box.scrollWidth>box.clientWidth&&box.scrollHeight<=box.clientHeight;
+  if(!horizontal&&box.scrollHeight<=box.clientHeight)return;
+  e.preventDefault();
+  const marker=el('span','','panPoint'+(horizontal?' horizontal':''));
+  marker.style.left=e.clientX+'px';marker.style.top=e.clientY+'px';
+  for(let n=0;n<2;n++){const arrow=el('i');arrow.dataset.art=10;marker.append(arrow)}
+  (dialog||document.body).append(marker);icons();
+  box.classList.add('dragScroll');
+  const controller=new AbortController(),options={signal:controller.signal};
+  let speed=0,last=performance.now(),raf,dragged=false;
+  function tick(now){
+    const step=speed*Math.min(40,now-last);
+    if(step)box.scrollBy({top:horizontal?0:step,left:horizontal?step:0,behavior:'instant'});
+    last=now;raf=requestAnimationFrame(tick);
+  }
+  stopPan=()=>{
+    controller.abort();cancelAnimationFrame(raf);marker.remove();
+    box.classList.remove('dragScroll');stopPan=null;
+  };
+  window.addEventListener('mousemove',move=>{
+    const d=horizontal?move.clientX-e.clientX:move.clientY-e.clientY;
+    speed=Math.sign(d)*Math.min(2,Math.max(0,Math.abs(d)-10)/190);
+    if(speed)dragged=true;
+  },options);
+  window.addEventListener('mouseup',up=>{if(up.button===1&&dragged)stopPan()},options);
+  window.addEventListener('keydown',key=>{
+    if(key.key==='Escape'){key.preventDefault();key.stopPropagation()}
+    stopPan();
+  },{...options,capture:true});
+  for(const name of ['blur','wheel','resize'])window.addEventListener(name,stopPan,options);
+  dialog?.addEventListener('close',stopPan,options);
+  raf=requestAnimationFrame(tick);
+});
+
+// Populate the media cache gradually. Skip speculative traffic on slow connections.
+async function warmMedia(){
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+  await navigator.serviceWorker.register('./media-cache.js');
+  await navigator.serviceWorker.ready;
+  if(!navigator.serviceWorker.controller)await new Promise(resolve=>
+    navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+  const connection=navigator.connection;
+  if(connection?.saveData||/2g|3g/.test(connection?.effectiveType))return;
+  const cached=await caches.open('marat-portfolio-media-v1');
+  const present=new Set((await cached.keys()).map(r=>r.url.split('?')[0]));
+  const queue=new Set([portrait.src,img.src,...$$('.portfolioIcon,link[rel=icon]').map(e=>e.src||e.href),
+    ...performance.getEntriesByType('resource').map(e=>e.name).filter(url=>/\.(woff2|ttf)$/.test(url)),
+    ...works.map(w=>w.image),
+    ...Object.values(media).flatMap(m=>m.gallery||[]),
+    ...Object.values(media).map(m=>m.screen).filter(Boolean)]);
+  for(const src of queue){
+    if(document.hidden||connection?.saveData)break;
+    const url=new URL(src,document.baseURI);
+    if(url.origin!==location.origin||present.has(url.href))continue;
+    await fetch(url,{priority:'low'}).then(r=>r.body?.cancel()).catch(()=>{});
+  }
+}
+window.addEventListener('portfolio-ready',()=>warmMedia().catch(()=>{}),{once:true});
+
+}).catch(e=>{window.dispatchEvent(new Event('portfolio-error'));document.querySelector('#loadError').hidden=false;console.error(e)});
 (function(){ const doc=document;
 
   var ownerBtn = doc.getElementById('ownerPanelBtn');

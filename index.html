@@ -5,14 +5,46 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/print/cursor-32.png">
 <title>Марат Алиев — медиадизайнер</title>
 <meta name="description" content="Марат Алиев, медиадизайнер из Самары. Дизайн, видео, анимация и сайты."><meta name="theme-color" content="#1935ac">
-<link rel="preload" href="assets/print/lift.jpg" as="image"><link rel="stylesheet" href="paper.css?v=clay3"></head>
+<link rel="preload" href="assets/print/lift.webp" as="image"><link rel="stylesheet" href="paper.css?v=clay4"></head>
 <body id="top">
+<div id="boot" role="status" hidden>
+  <span class="tiles" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+  <strong>Марат Алиев</strong>
+  <span>Лепим портфолио…</span>
+  <div class="bootLine"></div>
+</div>
+<div id="slow" role="status" hidden>Лепим быстрее… Ещё немного!</div>
+<script>
+(()=>{
+  const boot=document.getElementById('boot'),slow=document.getElementById('slow');
+  const key='marat.portfolio.visited';
+  let first=true;
+  try{first=!localStorage.getItem(key)}catch{}
+  const splash=first&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(splash){
+    boot.hidden=false;
+    setTimeout(()=>boot.hidden=true,2000);
+    boot.onclick=()=>boot.hidden=true;
+    document.addEventListener('keydown',()=>boot.hidden=true,{once:true});
+  }
+  const timer=setTimeout(()=>slow.hidden=false,splash?2200:1800);
+  function finish(ok){
+    clearTimeout(timer);
+    slow.hidden=true;
+    if(ok){try{localStorage.setItem(key,'1')}catch{}}
+    else boot.hidden=true;
+  }
+  window.addEventListener('portfolio-ready',()=>finish(true),{once:true});
+  window.addEventListener('portfolio-error',()=>finish(false),{once:true});
+  setTimeout(()=>slow.hidden=true,14000);
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <filter id="plate" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".65 .5 0 0 .11  .65 .5 0 0 .11  .65 .5 0 0 .11  0 0 0 1 0"/></filter>
 </defs></svg>
 <header><div class="topbar wrap">
-<button id="start" aria-expanded="false" aria-controls="menu"><span class="tiles" aria-hidden="true"></span>Пуск</button>
+<button id="start" aria-expanded="false" aria-controls="menu"><span class="tiles" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Пуск</button>
 
 <nav><a href="#featured">Избранное</a><button data-cat="all">Все работы</button><a href="#history">История</a></nav>
 <div class="connect"><a href="#contacts">Контакты</a></div>
@@ -36,7 +68,7 @@
 <div class="section-title"><i data-art="7"></i><h2>Избранные работы</h2>
 <div class="arrows"><button id="prev" aria-label="Назад"><i data-art="10"></i></button><button id="next" aria-label="Вперёд"><i data-art="10"></i></button></div></div>
 <div id="shelf" tabindex="0" aria-label="Избранные проекты"></div>
-<button id="all" data-cat="all"><img class="portfolioIcon" src="assets/print/cursor-128.png" width="38" height="38" alt="">Все работы <span id="amount"></span><span aria-hidden="true">↗</span></button>
+<button id="all" data-cat="all"><img class="portfolioIcon" src="assets/print/folder-128.png" width="38" height="38" alt="">Все работы <span id="amount"></span></button>
 </section>
 <section id="history">
 <details><summary><i data-art="13"></i><h2>История</h2><span>2024—2027</span><i data-art="9"></i></summary>
@@ -164,7 +196,7 @@
 </section>
 <section id="contacts">
 <div><h2>Марат Алиев</h2><p class="bio">Я медиадизайнер из Самары. Оформляю события от первой афиши до анимации на сцене. Снимаю и монтирую концертные видео, собираю страницы регистрации на Tilda.</p><details><summary>Образование</summary><p class="edu">Самарский национальный исследовательский университет имени академика С. П. Королёва.<br>«Социология», 4 курс · 2023—2027.</p></details></div>
-<div><a class="write" href="https://t.me/mumin_fox" target="_blank" rel="noopener"><i data-art="11"></i>Написать в Telegram ↗</a><dl class="contact-rows">
+<div><a class="write" href="https://t.me/mumin_fox" target="_blank" rel="noopener"><i data-art="11"></i>Написать в Telegram</a><dl class="contact-rows">
               <div class="crow"><dt>Телефон</dt><dd><a href="tel:+79519888130">+7 951 988-81-30</a></dd></div>
               <div class="crow"><dt>Почта</dt><dd><a href="mailto:yamaratizna@yandex.ru">yamaratizna@yandex.ru</a></dd></div>
             </dl></div>
@@ -191,6 +223,6 @@
 <div class="stage"></div>
 <div class="mediaFoot"><div class="pager"></div><button id="zoom">Увеличить</button><a id="source" target="_blank" rel="noopener">Открыть в источнике ↗</a></div>
 </dialog>
-<img hidden id="sheet" alt="" src="assets/print/clay.png">
+<img hidden id="sheet" alt="" src="assets/print/clay.webp">
 <p id="loadError" hidden>Не удалось загрузить работы. Обновите страницу.</p>
-<script src="print.js?v=clay3"></script></body></html>
+<script src="print.js?v=clay4"></script></body></html>
